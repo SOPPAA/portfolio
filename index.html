@@ -50,6 +50,7 @@
   --nav-bg:rgba(232,237,214,.94); --nav-pill-bg:#173F1E; --nav-pill-tx:#E8EDD6; --nav-pill-bd:#173F1E;
   --nav-pill-active-bg:transparent; --nav-pill-active-tx:#173F1E;
   --bubble-bg:#173F1E; --bubble-tx:#E8EDD6;
+  --fab-bg:#173F1E; --fab-tx:#E8EDD6; --fab-bd:#E8EDD6; --fab-act-bg:#E8EDD6; --fab-act-tx:#173F1E; --fab-act-bd:#173F1E; --fab-sh:0 8px 22px rgba(18,63,27,.34);
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{                                                  /* โหมดมืด */
   --bg:#0d1f11; --card:#14301a; --tx:#E8EDD6; --mu:#a9b9a3; --ln:#25472b;
@@ -57,7 +58,8 @@
   --btn-bg:#BDD3A7; --btn-tx:#123F1B; --accent:#90AD2E;
   --nav-bg:rgba(18,63,27,.94); --nav-pill-bg:transparent; --nav-pill-tx:#E8EDD6; --nav-pill-bd:#E8EDD6;
   --nav-pill-active-bg:#E8EDD6; --nav-pill-active-tx:#173F1E;
-  --bubble-bg:#E8EDD6; --bubble-tx:#173F1E}
+  --bubble-bg:#E8EDD6; --bubble-tx:#173F1E;
+  --fab-bg:#E8EDD6; --fab-tx:#173F1E; --fab-bd:#173F1E; --fab-act-bg:#173F1E; --fab-act-tx:#E8EDD6; --fab-act-bd:#E8EDD6; --fab-sh:0 8px 22px rgba(0,0,0,.46)}
 
 /* =====================================================================
    2) พื้นฐาน
@@ -97,24 +99,41 @@ nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px
 .contact-bubble:hover{opacity:.9}.contact-bubble:active{transform:scale(.96)}
 .contact-bubble svg{position:absolute;inset:0;width:100%;height:100%;color:var(--bubble-bg);pointer-events:none}
 .contact-bubble span{position:relative;z-index:1;transform:translate(-2px,-1px)}
-@media(max-width:860px){nav{grid-template-columns:1fr auto;padding:10px 0}.menu{grid-column:1/-1;order:3;justify-self:center;max-width:100%;overflow-x:auto;scrollbar-width:none;font-size:13px;padding:3px 8px}.menu::-webkit-scrollbar{display:none}.menu a{padding:6px 14px}}
 #menuBtn{display:none}
-@media(max-width:550px){
-  header .w{padding:0 10px}
-  nav{display:flex;gap:8px;padding:9px 0;min-height:56px}
-  .brand{flex:1;min-width:0}.brand img{height:30px}
-  .tools{flex:none;gap:6px}
-  #menuBtn{display:inline-flex;align-items:center;gap:5px;min-height:36px;font:500 13px Prompt,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer;white-space:nowrap}
-  #menuBtn svg{width:14px;height:14px}
-  #menuBtn::after{content:"▾";font-size:10px;transition:transform .2s}
-  #menuBtn[aria-expanded="true"]::after{transform:rotate(180deg)}
-  #theme{order:2;height:34px;padding:3px 8px;gap:7px}#theme svg{width:16px;height:16px}
-  .contact-bubble{width:74px;height:38px;font-size:12.5px;order:3}
-  .menu{display:none;position:absolute;top:100%;left:10px;right:10px;margin-top:6px;flex-direction:column;gap:6px;padding:10px;overflow:visible;max-width:none;grid-column:auto;order:0;justify-self:auto;background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:0 14px 30px #0003;font-size:14px}
-  .menu.open{display:flex}
-  .menu.open a{transform:none;border-radius:12px;padding:11px 16px;text-align:center}
-  .menu.open a span{transform:none}
+@media(max-width:861px){
+  nav{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:10px 0}
+  .brand img{height:34px}
+  .menu,#menuBtn{display:none!important}
+  .tools{flex:none;gap:8px}
 }
+@media(max-width:550px){
+  header .w{padding:0 12px}
+  .brand img{height:30px}
+  .tools{gap:6px}
+  #theme{height:34px;padding:3px 8px;gap:7px}#theme svg{width:16px;height:16px}
+  .contact-bubble{width:74px;height:38px;font-size:12.5px}
+}
+
+/* =====================================================================
+   3.5) MOBILE FLOATING CIRCULAR MENU (<= 861px)
+   ===================================================================== */
+.fab-nav{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;display:none;flex-direction:column;align-items:center;gap:10px}
+@media(max-width:861px){.fab-nav{display:flex}}
+.fab-list{display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.fab-item{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;text-align:center;text-decoration:none;font-size:11px;font-weight:600;line-height:1.15;padding:4px;background:var(--fab-bg);color:var(--fab-tx);border:2px solid var(--fab-bd);box-shadow:var(--fab-sh);opacity:0;transform:translateY(26px) scale(.55);pointer-events:none;transition:opacity .26s ease,transform .34s cubic-bezier(.34,1.38,.64,1),background .2s,color .2s,border-color .2s}
+.fab-nav.open .fab-list{pointer-events:auto}
+.fab-nav.open .fab-item{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;transition-delay:calc(var(--i) * 38ms)}
+.fab-item.active{background:var(--fab-act-bg);color:var(--fab-act-tx);border-color:var(--fab-act-bd)}
+.fab-btn{position:relative;width:64px;height:64px;border-radius:50%;background:var(--fab-bg);color:var(--fab-tx);border:2px solid var(--fab-bd);box-shadow:var(--fab-sh);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .2s,background .25s,border-color .25s}
+.fab-btn:active{transform:scale(.94)}
+.fab-logo-wrap{width:34px;height:34px;display:grid;place-items:center;transform:translateY(-5px) rotate(0deg) scale(.88);transition:transform .42s cubic-bezier(.34,1.38,.64,1)}
+.fab-logo{width:100%;height:100%;object-fit:contain;display:block}
+.fab-logo-dark{display:none}
+:root[data-theme="dark"] .fab-logo-light{display:none}
+:root[data-theme="dark"] .fab-logo-dark{display:block}
+.fab-label{position:absolute;bottom:6px;font-size:11px;font-weight:600;line-height:1;letter-spacing:.02em;color:var(--fab-tx);opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .25s ease}
+.fab-nav.open .fab-logo-wrap{transform:translateY(0) rotate(180deg) scale(1.06)}
+.fab-nav.open .fab-label{opacity:0;transform:translateY(6px);pointer-events:none}
 
 /* =====================================================================
    4) HERO + BG Pattern ใหม่ + โปสเตอร์ 3 ใบซ้อนกัน
@@ -297,7 +316,7 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 <header><div class="w"><nav>
   <a class="brand" href="#top"><img src="images/logo-nav.svg" alt="IDEA SPORT Pattani"></a>
   <div class="menu" id="mainMenu"><a href="#top"><span>หน้าแรก</span></a><a href="#svc"><span>บริการ</span></a><a href="#price"><span>ราคา</span></a><a href="#size"><span>ตารางไซส์</span></a><a href="#gallery"><span>แบบ &amp; ผ้า</span></a></div>
-  <div class="tools"><button id="menuBtn" type="button" aria-expanded="false" aria-controls="mainMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>เมนู</button><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สว่าง / มืด"><svg class="ic-moon" viewBox="0 0 137.24 137.21" fill="currentColor" aria-hidden="true"><path d="M137.24,68.6c0,37.9-30.74,68.6-68.6,68.6S0,106.51,0,68.6,30.74,0,68.64,0c2.31,0,4.62.1,6.85.35C47.69,3.39,26.05,26.96,26.05,55.6c0,30.7,24.9,55.6,55.6,55.6,28.64,0,52.2-21.64,55.25-49.44.24,2.27.35,4.55.35,6.85Z"/><polygon points="68.44 14.43 86.07 38.7 114.6 29.43 96.97 53.7 114.6 77.96 86.07 68.69 68.44 92.96 68.44 62.96 39.92 53.7 68.44 44.43 68.44 14.43"/><polygon points="87.74 7.45 90.88 11.76 95.96 10.11 92.82 14.43 95.96 18.75 90.88 17.1 87.74 21.42 87.74 16.08 82.66 14.43 87.74 12.78 87.74 7.45"/><polygon points="83.68 91.43 86.82 95.75 91.9 94.1 88.76 98.42 91.9 102.74 86.82 101.09 83.68 105.41 83.68 100.07 78.6 98.42 83.68 96.77 83.68 91.43"/><polygon points="46.56 66.44 49.7 70.76 54.78 69.11 51.64 73.43 54.78 77.75 49.7 76.1 46.56 80.42 46.56 75.08 41.49 73.43 46.56 71.78 46.56 66.44"/><polygon points="122.88 41.88 126.02 46.2 131.1 44.55 127.96 48.86 131.1 53.18 126.02 51.53 122.88 55.85 122.88 50.51 117.8 48.86 122.88 47.21 122.88 41.88"/></svg><svg class="ic-sun" viewBox="0 0 140.36 140.36" fill="currentColor" aria-hidden="true"><circle cx="70.18" cy="70.18" r="44.89"/><path d="M70.18,0l-12.1,20.96c4.22-1.08,8.35-1.7,12.1-1.63,4.37.07,8.06.5,12.1,1.63L70.18,0Z"/><path d="M119.8,20.56l-23.38,6.26c3.75,2.22,7.1,4.7,9.71,7.41,3.04,3.14,5.35,6.05,7.41,9.71l6.26-23.38Z"/><path d="M140.36,70.18l-20.96-12.1c1.08,4.22,1.7,8.35,1.63,12.1-.07,4.37-.5,8.06-1.63,12.1l20.96-12.1Z"/><path d="M119.8,119.8l-6.26-23.38c-2.22,3.75-4.7,7.1-7.41,9.71-3.14,3.04-6.05,5.35-9.71,7.41l23.38,6.26Z"/><path d="M70.18,140.36l12.1-20.96c-4.22,1.08-8.35,1.7-12.1,1.63-4.37-.07-8.06-.5-12.1-1.63l12.1,20.96Z"/><path d="M20.56,119.8l23.38-6.26c-3.75-2.22-7.1-4.7-9.71-7.41-3.04-3.14-5.35-6.05-7.41-9.71l-6.26,23.38Z"/><path d="M0,70.18l20.96,12.1c-1.08-4.22-1.7-8.35-1.63-12.1.07-4.37.5-8.06,1.63-12.1L0,70.18Z"/><path d="M20.56,20.56l6.26,23.38c2.22-3.75,4.7-7.1,7.41-9.71,3.14-3.04,6.05-5.35,9.71-7.41l-23.38-6.26Z"/></svg></button><a class="contact-bubble" href="#contact"><svg viewBox="0 0 253.38 138.75" fill="currentColor" aria-hidden="true"><path d="M69.38,0h95.73c38.16,0,69.38,31.22,69.38,69.38h0c0,15.05-4.87,29.01-13.1,40.42,8.43,11.69,17.61,21.16,31.99,28.96-21.93-2.26-51.03-1.83-82.16-.27v-.02c-2.01.18-4.04.29-6.11.29h-95.73C31.22,138.75,0,107.53,0,69.38h0C0,31.22,31.22,0,69.38,0Z"/></svg><span>ติดต่อ</span></a></div>
+  <div class="tools"><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สว่าง / มืด"><svg class="ic-moon" viewBox="0 0 137.24 137.21" fill="currentColor" aria-hidden="true"><path d="M137.24,68.6c0,37.9-30.74,68.6-68.6,68.6S0,106.51,0,68.6,30.74,0,68.64,0c2.31,0,4.62.1,6.85.35C47.69,3.39,26.05,26.96,26.05,55.6c0,30.7,24.9,55.6,55.6,55.6,28.64,0,52.2-21.64,55.25-49.44.24,2.27.35,4.55.35,6.85Z"/><polygon points="68.44 14.43 86.07 38.7 114.6 29.43 96.97 53.7 114.6 77.96 86.07 68.69 68.44 92.96 68.44 62.96 39.92 53.7 68.44 44.43 68.44 14.43"/><polygon points="87.74 7.45 90.88 11.76 95.96 10.11 92.82 14.43 95.96 18.75 90.88 17.1 87.74 21.42 87.74 16.08 82.66 14.43 87.74 12.78 87.74 7.45"/><polygon points="83.68 91.43 86.82 95.75 91.9 94.1 88.76 98.42 91.9 102.74 86.82 101.09 83.68 105.41 83.68 100.07 78.6 98.42 83.68 96.77 83.68 91.43"/><polygon points="46.56 66.44 49.7 70.76 54.78 69.11 51.64 73.43 54.78 77.75 49.7 76.1 46.56 80.42 46.56 75.08 41.49 73.43 46.56 71.78 46.56 66.44"/><polygon points="122.88 41.88 126.02 46.2 131.1 44.55 127.96 48.86 131.1 53.18 126.02 51.53 122.88 55.85 122.88 50.51 117.8 48.86 122.88 47.21 122.88 41.88"/></svg><svg class="ic-sun" viewBox="0 0 140.36 140.36" fill="currentColor" aria-hidden="true"><circle cx="70.18" cy="70.18" r="44.89"/><path d="M70.18,0l-12.1,20.96c4.22-1.08,8.35-1.7,12.1-1.63,4.37.07,8.06.5,12.1,1.63L70.18,0Z"/><path d="M119.8,20.56l-23.38,6.26c3.75,2.22,7.1,4.7,9.71,7.41,3.04,3.14,5.35,6.05,7.41,9.71l6.26-23.38Z"/><path d="M140.36,70.18l-20.96-12.1c1.08,4.22,1.7,8.35,1.63,12.1-.07,4.37-.5,8.06-1.63,12.1l20.96-12.1Z"/><path d="M119.8,119.8l-6.26-23.38c-2.22,3.75-4.7,7.1-7.41,9.71-3.14,3.04-6.05,5.35-9.71,7.41l23.38,6.26Z"/><path d="M70.18,140.36l12.1-20.96c-4.22,1.08-8.35,1.7-12.1,1.63-4.37-.07-8.06-.5-12.1-1.63l12.1,20.96Z"/><path d="M20.56,119.8l23.38-6.26c-3.75-2.22-7.1-4.7-9.71-7.41-3.04-3.14-5.35-6.05-7.41-9.71l-6.26,23.38Z"/><path d="M0,70.18l20.96,12.1c-1.08-4.22-1.7-8.35-1.63-12.1.07-4.37.5-8.06,1.63-12.1L0,70.18Z"/><path d="M20.56,20.56l6.26,23.38c2.22-3.75,4.7-7.1,7.41-9.71,3.14-3.04,6.05-5.35,9.71-7.41l-23.38-6.26Z"/></svg></button><a class="contact-bubble" href="#contact"><svg viewBox="0 0 253.38 138.75" fill="currentColor" aria-hidden="true"><path d="M69.38,0h95.73c38.16,0,69.38,31.22,69.38,69.38h0c0,15.05-4.87,29.01-13.1,40.42,8.43,11.69,17.61,21.16,31.99,28.96-21.93-2.26-51.03-1.83-82.16-.27v-.02c-2.01.18-4.04.29-6.11.29h-95.73C31.22,138.75,0,107.53,0,69.38h0C0,31.22,31.22,0,69.38,0Z"/></svg><span>ติดต่อ</span></a></div>
 </nav></div></header>
 
 <!-- ===================== หน้าหลัก ===================== -->
@@ -465,6 +484,24 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
   <div class="tabs" id="tabs"></div><div id="gbody"></div>
 </div></section></main>
 
+<!-- เมนูวงกลมลอยมุมขวาล่างสำหรับมือถือ (<= 861px) -->
+<div class="fab-nav" id="fabNav" aria-label="เมนูนำทางมือถือ">
+  <div class="fab-list" id="fabList" aria-hidden="true">
+    <a class="fab-item" href="#gallery" style="--i:4">แบบ &amp; ผ้า</a>
+    <a class="fab-item" href="#size" style="--i:3">ตารางไซส์</a>
+    <a class="fab-item" href="#price" style="--i:2">ราคา</a>
+    <a class="fab-item" href="#svc" style="--i:1">บริการ</a>
+    <a class="fab-item" href="#top" style="--i:0">หน้าแรก</a>
+  </div>
+  <button type="button" class="fab-btn" id="fabBtn" aria-expanded="false" aria-controls="fabList" aria-label="เปิด/ปิดเมนูนำทาง">
+    <span class="fab-logo-wrap" aria-hidden="true">
+      <img class="fab-logo fab-logo-light" src="images/logo-nav-phone-light.svg" alt="">
+      <img class="fab-logo fab-logo-dark" src="images/logo-nav-phone-dark.svg" alt="">
+    </span>
+    <span class="fab-label">เมนู</span>
+  </button>
+</div>
+
 <footer><div class="w"><img src="images/design-logo.png" alt="" aria-hidden="true" style="height:54px;margin:0 auto 10px">© IDEA SPORT Pattani · ไอเดียสปอร์ต ปัตตานี</div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ภาพขยาย"><button type="button" class="lb-close" id="lbClose" aria-label="ปิดภาพขยาย">×</button><img id="lbi" alt=""></div>
 
@@ -560,18 +597,29 @@ var saved="light";try{saved=localStorage.getItem("theme")||"light"}catch(e){}
 setTheme(saved);
 $("theme").onclick=function(){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")};
 
-/* --- เมนู header บนมือถือ (< 551px) + ไฮไลต์เมนูปัจจุบัน --- */
+/* --- เมนูวงกลมลอยมุมขวาล่าง (<= 861px) + ไฮไลต์เมนูปัจจุบัน --- */
 (function(){
-  var b=$("menuBtn"),m=$("mainMenu");
-  function closeMenu(){m.classList.remove("open");b.setAttribute("aria-expanded","false")}
-  b.onclick=function(e){e.stopPropagation();var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")};
-  m.onclick=function(e){if(e.target.closest("a"))closeMenu()};
-  document.addEventListener("click",function(e){if(!m.contains(e.target)&&e.target!==b)closeMenu()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
-  addEventListener("resize",closeMenu);addEventListener("hashchange",closeMenu);
+  var nav=$("fabNav"),btn=$("fabBtn"),list=$("fabList");
+  if(!nav||!btn||!list)return;
+  function closeFab(){
+    nav.classList.remove("open");
+    btn.setAttribute("aria-expanded","false");
+    list.setAttribute("aria-hidden","true");
+  }
+  btn.onclick=function(e){
+    e.stopPropagation();
+    var o=nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded",o?"true":"false");
+    list.setAttribute("aria-hidden",o?"false":"true");
+  };
+  list.onclick=function(e){if(e.target.closest("a"))closeFab()};
+  document.addEventListener("click",function(e){if(!nav.contains(e.target))closeFab()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeFab()});
+  addEventListener("resize",function(){if(window.innerWidth>861)closeFab()});
+  addEventListener("hashchange",closeFab);
 })();
 
-var navLinks=[].slice.call(document.querySelectorAll("#mainMenu a"));
+var navLinks=[].slice.call(document.querySelectorAll("#mainMenu a, #fabList a"));
 function setActiveNav(id){
   navLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+id)});
 }
