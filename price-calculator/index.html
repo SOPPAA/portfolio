@@ -174,33 +174,43 @@ header{
 }
 .style-opt.on .st-price{color:var(--btn-tx);opacity:.82}
 
-/* เลือกความยาวแขน */
-.seg-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+/* เลือกความยาวแขน + เพิ่มกระเป๋า (แถวคู่พร้อมเส้นคั่น) */
+.split-row{
+  display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);
+  gap:16px;align-items:start;margin-bottom:18px;
+}
+.split-col{min-width:0}
+.split-col.with-divider{border-left:1.5px solid var(--ln);padding-left:16px}
+@media(max-width:600px){
+  .split-row{grid-template-columns:1fr;gap:16px}
+  .split-col.with-divider{border-left:0;border-top:1px solid var(--ln);padding-left:0;padding-top:16px}
+}
+.seg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg-btn{
-  min-height:44px;padding:9px 12px;border-radius:12px;
+  min-height:46px;padding:8px 10px;border-radius:12px;
   border:1.5px solid var(--ln);
   background:var(--surface);color:var(--tx);
-  font-size:14px;font-weight:500;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13.5px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
   transition:border-color .18s,background .18s,color .18s;
 }
 .seg-btn:hover{border-color:var(--accent)}
 .seg-btn.on{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
-.seg-btn small{font-size:12px;opacity:.82}
+.seg-btn small{font-size:11.5px;opacity:.82}
 
 .sleeve-locked{
-  padding:11px 14px;border-radius:12px;
+  min-height:46px;padding:9px 12px;border-radius:12px;
   background:var(--info-bg);
   border:1px solid var(--info-bd);
-  color:var(--tx);font-size:13.5px;
+  color:var(--tx);font-size:12.5px;line-height:1.4;
   display:flex;align-items:center;gap:8px;
 }
 .sleeve-locked b{font-weight:600}
 
 /* Toggle เพิ่มกระเป๋า */
 .addon-toggle{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  width:100%;padding:12px 14px;border-radius:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;min-height:46px;padding:8px 12px;border-radius:12px;
   border:1.5px solid var(--ln);background:var(--surface);
   cursor:pointer;user-select:none;
   transition:border-color .18s,background .18s;
@@ -210,19 +220,18 @@ header{
   border-color:var(--accent);
   background:var(--info-bg);
 }
-.addon-left{display:flex;align-items:center;gap:10px}
+.addon-left{display:flex;align-items:center;gap:8px;min-width:0}
 .addon-toggle input{
-  width:20px;height:20px;margin:0;accent-color:var(--dark);cursor:pointer;flex:none;
+  width:19px;height:19px;margin:0;accent-color:var(--dark);cursor:pointer;flex:none;
 }
 :root[data-theme="dark"] .addon-toggle input{accent-color:var(--matcha)}
-.addon-title{font-size:14px;font-weight:600;display:block;line-height:1.25}
-.addon-desc{font-size:12px;color:var(--mu);display:block}
+.addon-title{font-size:13.5px;font-weight:600;display:block;line-height:1.25;white-space:nowrap}
 .addon-badge{
-  font-size:12px;font-weight:500;white-space:nowrap;
-  padding:3px 10px;border-radius:999px;
-  background:var(--bg);border:1px solid var(--ln);color:var(--mu);
+  font-size:12px;font-weight:600;white-space:nowrap;
+  padding:4px 10px;border-radius:999px;
+  background:var(--dark);border:1px solid var(--dark);color:var(--cream);
 }
-.addon-toggle.on .addon-badge{
+:root[data-theme="dark"] .addon-badge{
   background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg);
 }
 
@@ -546,38 +555,37 @@ footer{
           <div class="style-grid" id="styleGrid" role="radiogroup" aria-label="เลือกแบบเสื้อ"></div>
         </div>
 
-        <!-- แขนสั้น / แขนยาว -->
-        <div class="field">
-          <div class="field-label">
-            <span>ความยาวแขน</span>
-            <span class="field-hint" id="sleeveHint">แขนยาว/สโลป +20 บาท/ตัว</span>
+        <!-- แขนสั้น/ยาว + เพิ่มกระเป๋า -->
+        <div class="split-row">
+          <div class="split-col">
+            <div class="field-label">
+              <span>ความยาวแขน</span>
+              <span class="field-hint" id="sleeveHint">แขนยาว/สโลป +20 บาท/ตัว</span>
+            </div>
+            <div class="seg-row" id="sleeveRow" role="radiogroup" aria-label="เลือกความยาวแขน">
+              <button type="button" class="seg-btn on" data-sleeve="short" aria-checked="true"><span id="shortSleeveText">แขนสั้น/สโลป</span></button>
+              <button type="button" class="seg-btn" data-sleeve="long" aria-checked="false"><span id="longSleeveText">แขนยาว/สโลป</span> <small id="longSleeveBadge">+20 บ.</small></button>
+            </div>
+            <div class="sleeve-locked" id="sleeveLocked" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span><b>ทรงมุสลีมะห์แขนยาว</b> — ไม่มีแขนสั้น/สโลป (ไม่บวกเพิ่ม)</span>
+            </div>
+            <p class="field-note">หมายเหตุ: มุสลีมะห์และคอจีนไม่มีแขนสโลป</p>
           </div>
-          <div class="seg-row" id="sleeveRow" role="radiogroup" aria-label="เลือกความยาวแขน">
-            <button type="button" class="seg-btn on" data-sleeve="short" aria-checked="true"><span id="shortSleeveText">แขนสั้น/สโลป</span></button>
-            <button type="button" class="seg-btn" data-sleeve="long" aria-checked="false"><span id="longSleeveText">แขนยาว/สโลป</span> <small id="longSleeveBadge">+20 บ.</small></button>
-          </div>
-          <div class="sleeve-locked" id="sleeveLocked" hidden>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <span><b>ทรงมุสลีมะห์เป็นแขนยาวอยู่แล้ว</b> — ไม่มีแขนสั้น ไม่มีแขนสโลป และไม่บวกเพิ่ม</span>
-          </div>
-          <p class="field-note">หมายเหตุ: มุสลีมะห์และคอจีนไม่มีแขนสโลป</p>
-        </div>
 
-        <!-- เพิ่มกระเป๋า -->
-        <div class="field">
-          <div class="field-label">
-            <span>ตัวเลือกเพิ่มเติม</span>
-          </div>
-          <label class="addon-toggle" id="pocketWrap">
-            <span class="addon-left">
-              <input type="checkbox" id="pocketCheck">
-              <span>
+          <div class="split-col with-divider">
+            <div class="field-label">
+              <span>เพิ่ม</span>
+            </div>
+            <label class="addon-toggle" id="pocketWrap">
+              <span class="addon-left">
+                <input type="checkbox" id="pocketCheck">
                 <span class="addon-title">เพิ่มกระเป๋า</span>
-                <span class="addon-desc" id="pocketDesc">บวกเพิ่มตัวละ 10 บาท</span>
               </span>
-            </span>
-            <span class="addon-badge" id="pocketBadge">+10 บ./ตัว</span>
-          </label>
+              <span class="addon-badge" id="pocketBadge">+10/ตัว</span>
+            </label>
+            <p class="field-note" id="pocketDesc">บวกเพิ่มตัวละ 10 บาท (คำนวณรวมในยอดทันที)</p>
+          </div>
         </div>
 
         <!-- จำนวน -->
@@ -748,7 +756,7 @@ footer{
 
   if (P.hasNumericPocketPrice(CFG)) {
     $("pocketDesc").textContent = "บวกเพิ่มตัวละ " + P.formatNumber(CFG.POCKET_EXTRA) + " บาท (คำนวณรวมในยอดทันที)";
-    $("pocketBadge").textContent = "+" + P.formatNumber(CFG.POCKET_EXTRA) + " บ./ตัว";
+    $("pocketBadge").textContent = "+" + P.formatNumber(CFG.POCKET_EXTRA) + "/ตัว";
   } else {
     $("pocketDesc").textContent = "มีค่าใช้จ่ายเพิ่มเติม (รอยืนยันราคาจากร้าน)";
     $("pocketBadge").textContent = "รอยืนยันราคา";
