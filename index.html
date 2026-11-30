@@ -267,6 +267,21 @@ td:first-child,th:first-child{text-align:left;padding-left:16px;font-weight:500}
 .size-kids b{color:var(--tx);font-weight:600}
 .size-kids span{padding:4px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--ln);font-variant-numeric:tabular-nums;font-weight:500}
 .size-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.size-desktop{display:grid;grid-template-columns:1.08fr 1fr;gap:18px 26px;align-items:start}
+.size-intro{display:flex;flex-direction:column;justify-content:center;align-self:center;padding:8px 14px 8px 0}
+.size-intro .sub{margin-bottom:14px}
+.size-intro .note{margin-top:4px}
+.size-card-label{display:inline-flex;align-items:center;padding:5px 15px;border-radius:99px;background:var(--dark);color:var(--cream);font-size:13.5px;font-weight:500;margin-bottom:9px}
+:root[data-theme="dark"] .size-card-label{background:var(--btn-bg);color:var(--btn-tx)}
+.size-desktop table{font-size:13.5px}
+.size-desktop th,.size-desktop td{padding:7px 8px}
+.size-desktop td:first-child,.size-desktop th:first-child{padding-left:14px}
+.size-desktop .size-kids{margin-top:8px;padding:8px 13px;font-size:13px}
+.size-mobile{display:none}
+@media(max-width:861px){
+  .size-desktop{display:none}
+  .size-mobile{display:block}
+}
 @media(max-width:600px){th,td{padding:9px 4px;font-size:13px}td:first-child,th:first-child{padding-left:12px}}
 /* ขั้นตอนสั่งทำ: การ์ด + ไอคอนวงกลม (มือถือ = แถวเดียวกระชับ) */
 .steps .ico{width:44px;height:44px;border-radius:50%;background:var(--matcha);color:var(--dark);display:grid;place-items:center;margin-bottom:12px}
@@ -451,7 +466,7 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 <!-- =============== HEADER =============== -->
 <header><div class="w"><nav>
   <a class="brand" href="#top"><img src="images/logo-nav.svg" alt="IDEA SPORT Pattani"></a>
-  <div class="menu" id="mainMenu"><a href="#top"><span>หน้าแรก</span></a><a href="#svc"><span>บริการ</span></a><a href="#price"><span>ราคา</span></a><a href="#size"><span>ตารางไซส์</span></a><a href="#gallery"><span>แบบ &amp; ผ้า</span></a><a href="#calculator"><span>คำนวณราคา</span></a></div>
+  <div class="menu" id="mainMenu"><a href="#top"><span>หน้าแรก</span></a><a href="#svc"><span>บริการ</span></a><a href="#calculator"><span>คำนวณราคา</span></a><a href="#size"><span>ตารางไซส์</span></a><a href="#gallery"><span>แบบ &amp; ผ้า</span></a></div>
   <div class="tools"><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สว่าง / มืด"><svg class="ic-moon" viewBox="0 0 137.24 137.21" fill="currentColor" aria-hidden="true"><path d="M137.24,68.6c0,37.9-30.74,68.6-68.6,68.6S0,106.51,0,68.6,30.74,0,68.64,0c2.31,0,4.62.1,6.85.35C47.69,3.39,26.05,26.96,26.05,55.6c0,30.7,24.9,55.6,55.6,55.6,28.64,0,52.2-21.64,55.25-49.44.24,2.27.35,4.55.35,6.85Z"/><polygon points="68.44 14.43 86.07 38.7 114.6 29.43 96.97 53.7 114.6 77.96 86.07 68.69 68.44 92.96 68.44 62.96 39.92 53.7 68.44 44.43 68.44 14.43"/><polygon points="87.74 7.45 90.88 11.76 95.96 10.11 92.82 14.43 95.96 18.75 90.88 17.1 87.74 21.42 87.74 16.08 82.66 14.43 87.74 12.78 87.74 7.45"/><polygon points="83.68 91.43 86.82 95.75 91.9 94.1 88.76 98.42 91.9 102.74 86.82 101.09 83.68 105.41 83.68 100.07 78.6 98.42 83.68 96.77 83.68 91.43"/><polygon points="46.56 66.44 49.7 70.76 54.78 69.11 51.64 73.43 54.78 77.75 49.7 76.1 46.56 80.42 46.56 75.08 41.49 73.43 46.56 71.78 46.56 66.44"/><polygon points="122.88 41.88 126.02 46.2 131.1 44.55 127.96 48.86 131.1 53.18 126.02 51.53 122.88 55.85 122.88 50.51 117.8 48.86 122.88 47.21 122.88 41.88"/></svg><svg class="ic-sun" viewBox="0 0 140.36 140.36" fill="currentColor" aria-hidden="true"><circle cx="70.18" cy="70.18" r="44.89"/><path d="M70.18,0l-12.1,20.96c4.22-1.08,8.35-1.7,12.1-1.63,4.37.07,8.06.5,12.1,1.63L70.18,0Z"/><path d="M119.8,20.56l-23.38,6.26c3.75,2.22,7.1,4.7,9.71,7.41,3.04,3.14,5.35,6.05,7.41,9.71l6.26-23.38Z"/><path d="M140.36,70.18l-20.96-12.1c1.08,4.22,1.7,8.35,1.63,12.1-.07,4.37-.5,8.06-1.63,12.1l20.96-12.1Z"/><path d="M119.8,119.8l-6.26-23.38c-2.22,3.75-4.7,7.1-7.41,9.71-3.14,3.04-6.05,5.35-9.71,7.41l23.38,6.26Z"/><path d="M70.18,140.36l12.1-20.96c-4.22,1.08-8.35,1.7-12.1,1.63-4.37-.07-8.06-.5-12.1-1.63l12.1,20.96Z"/><path d="M20.56,119.8l23.38-6.26c-3.75-2.22-7.1-4.7-9.71-7.41-3.04-3.14-5.35-6.05-7.41-9.71l-6.26,23.38Z"/><path d="M0,70.18l20.96,12.1c-1.08-4.22-1.7-8.35-1.63-12.1.07-4.37.5-8.06,1.63-12.1L0,70.18Z"/><path d="M20.56,20.56l6.26,23.38c2.22-3.75,4.7-7.1,7.41-9.71,3.14-3.04,6.05-5.35,9.71-7.41l-23.38-6.26Z"/></svg></button><a class="contact-bubble" href="#contact"><svg viewBox="0 0 253.38 138.75" fill="currentColor" aria-hidden="true"><path d="M69.38,0h95.73c38.16,0,69.38,31.22,69.38,69.38h0c0,15.05-4.87,29.01-13.1,40.42,8.43,11.69,17.61,21.16,31.99,28.96-21.93-2.26-51.03-1.83-82.16-.27v-.02c-2.01.18-4.04.29-6.11.29h-95.73C31.22,138.75,0,107.53,0,69.38h0C0,31.22,31.22,0,69.38,0Z"/></svg><span>ติดต่อ</span></a></div>
 </nav></div></header>
 
@@ -574,7 +589,7 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 <!-- ===== 5. ราคา (ตารางแก้ที่ CONFIG.PRICES) ===== -->
 <section id="price" class="alt"><div class="w"><div class="eye">Pricing</div><h2>ราคาเสื้อพิมพ์ลาย Sublimation</h2><p class="sub">ราคาต่อตัว (บาท) ยิ่งสั่งมาก ยิ่งถูก</p>
 <div class="pr"><div><div class="ov"><table id="ptable"></table></div>
-<p class="note">• แขนยาว/สโลป +20 บาท/ตัว (มุสลีมะห์และคอจีนไม่มีแขนสโลป)<br>• เพิ่มกระเป๋า +5 บาท/ตัว<br>• ออกแบบฟรี เมื่อสั่ง 10 ตัวขึ้นไป<br>• ราคาพิมพ์ผ้าธง/ป้ายผ้า ขึ้นกับขนาดและงาน ทักสอบถามได้</p></div></div>
+<p class="note">• แขนยาว/สโลป +20 บาท/ตัว (มุสลีมะห์และคอจีนไม่มีแขนสโลป)<br>• เพิ่มกระเป๋า +10 บาท/ตัว<br>• ออกแบบฟรี เมื่อสั่ง 10 ตัวขึ้นไป<br>• ราคาพิมพ์ผ้าธง/ป้ายผ้า ขึ้นกับขนาดและงาน ทักสอบถามได้</p></div></div>
 </div></section>
 
 <!-- ===== 5.5 คำนวณราคาเบื้องต้น (#calculator) ===== -->
@@ -619,10 +634,10 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
               <input type="checkbox" id="calcPocketCheck">
               <span>
                 <span class="calc-addon-title">เพิ่มกระเป๋า</span>
-                <span class="calc-addon-desc" id="calcPocketDesc">บวกเพิ่มตัวละ 5 บาท (คำนวณรวมในยอดทันที)</span>
+                <span class="calc-addon-desc" id="calcPocketDesc">บวกเพิ่มตัวละ 10 บาท (คำนวณรวมในยอดทันที)</span>
               </span>
             </span>
-            <span class="calc-addon-badge" id="calcPocketBadge">+5 บ./ตัว</span>
+            <span class="calc-addon-badge" id="calcPocketBadge">+10 บ./ตัว</span>
           </label>
         </div>
 
@@ -725,13 +740,25 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 </div></section>
 
 <!-- ===== 6. ตารางไซส์ (ตารางแก้ที่ CONFIG.SIZES) ===== -->
-<section id="size"><div class="w"><div class="eye">Size Chart</div><h2>ตารางไซส์เสื้อ</h2><p class="sub">หน่วยวัดเป็นนิ้ว เลือกดูตามทรงเสื้อที่ต้องการ</p>
-<div class="pr">
-  <div class="tabs" id="stabs" role="tablist" aria-label="เลือกทรงเสื้อ"></div>
-  <div class="ov"><table id="stable"></table></div>
-  <div id="skids"></div>
-  <p class="note">• ขนาดไซส์มีโอกาสคลาดเคลื่อน ± 1 นิ้ว<br>• สีเสื้อจริงอาจมีความคลาดเคลื่อน 10–15% จากหน้าจอ</p>
-</div></div></section>
+<section id="size"><div class="w">
+  <div class="size-desktop" id="sizeDesktop">
+    <div class="size-intro">
+      <div class="eye">Size Chart</div>
+      <h2>ตารางไซส์เสื้อ</h2>
+      <p class="sub">หน่วยวัดเป็นนิ้ว เปรียบเทียบได้ครบทั้ง 3 ทรงในหน้าเดียว</p>
+      <p class="note">• ขนาดไซส์มีโอกาสคลาดเคลื่อน ± 1 นิ้ว<br>• สีเสื้อจริงอาจมีความคลาดเคลื่อน 10–15% จากหน้าจอ</p>
+    </div>
+  </div>
+  <div class="size-mobile">
+    <div class="eye">Size Chart</div><h2>ตารางไซส์เสื้อ</h2><p class="sub">หน่วยวัดเป็นนิ้ว เลือกดูตามทรงเสื้อที่ต้องการ</p>
+    <div class="pr">
+      <div class="tabs" id="stabs" role="tablist" aria-label="เลือกทรงเสื้อ"></div>
+      <div class="ov"><table id="stable"></table></div>
+      <div id="skids"></div>
+      <p class="note">• ขนาดไซส์มีโอกาสคลาดเคลื่อน ± 1 นิ้ว<br>• สีเสื้อจริงอาจมีความคลาดเคลื่อน 10–15% จากหน้าจอ</p>
+    </div>
+  </div>
+</div></section>
 
 <!-- ===== 7. แบบ & ผ้า (รายการแก้ที่ CONFIG ด้านล่าง) ===== -->
 <section id="spec" class="alt"><div class="w"><div class="eye">Style · Collar · Fabric</div><h2>เลือกสไตล์ แบบคอ และชนิดผ้า</h2><p class="sub">ไม่แน่ใจเลือกอะไร ทักมาปรึกษาได้เลย</p>
@@ -770,10 +797,9 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 <!-- เมนูวงกลมลอยมุมขวาล่างสำหรับมือถือ (<= 861px) -->
 <div class="fab-nav" id="fabNav" aria-label="เมนูนำทางมือถือ">
   <div class="fab-list" id="fabList" aria-hidden="true">
-    <a class="fab-item" href="#calculator" style="--i:5">คำนวณราคา</a>
     <a class="fab-item" href="#gallery" style="--i:4">แบบ &amp; ผ้า</a>
     <a class="fab-item" href="#size" style="--i:3">ตารางไซส์</a>
-    <a class="fab-item" href="#price" style="--i:2">ราคา</a>
+    <a class="fab-item" href="#calculator" style="--i:2">คำนวณราคา</a>
     <a class="fab-item" href="#svc" style="--i:1">บริการ</a>
     <a class="fab-item" href="#top" style="--i:0">หน้าแรก</a>
   </div>
@@ -916,7 +942,8 @@ if("IntersectionObserver" in window){
     entries.forEach(function(en){
       if(!en.isIntersecting)return;
       var id=en.target.id;
-      setActiveNav(["svc","price","calculator","size"].indexOf(id)>-1?id:"top");
+      var navTarget=id==="price"?"calculator":id;
+      setActiveNav(["svc","calculator","size"].indexOf(navTarget)>-1?navTarget:"top");
     });
   },{rootMargin:"-35% 0px -55% 0px"});
   var heroEl=document.querySelector(".hero");if(heroEl)navObs.observe(heroEl);
@@ -928,6 +955,24 @@ $("hero").innerHTML=CONFIG.HERO.map(function(s,idx){return '<button type="button
 chips("groups",CONFIG.GROUPS);chips("c-style",CONFIG.STYLES);chips("c-collar",CONFIG.COLLARS);chips("c-fabric",CONFIG.FABRICS);
 $("ptable").innerHTML="<thead><tr>"+CONFIG.PRICE_HEAD.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr></thead><tbody>"+
   CONFIG.PRICES.map(function(r){return"<tr>"+r.map(function(v,i){return"<td>"+(i===1?"<b>"+v+"</b>":v)+"</td>"}).join("")+"</tr>"}).join("")+"</tbody>";
+function buildSizeTableHTML(s){
+  return '<div class="ov"><table><thead><tr>'+s.head.map(function(h){return"<th>"+h+"</th>"}).join("")+"</tr></thead><tbody>"+
+    s.rows.map(function(r){return"<tr>"+r.map(function(v,c){return"<td>"+(c===1?"<b>"+v+"</b>":v)+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>"+
+    (s.kids&&s.kids.length?'<div class="size-kids"><b>ไซส์เด็ก (รอบอกนิ้ว):</b>'+s.kids.map(function(k){return'<span>'+k+'&Prime;</span>'}).join("")+'</div>':"");
+}
+function renderSizeDesktop(){
+  var wrap=$("sizeDesktop");if(!wrap)return;
+  var intro=wrap.querySelector(".size-intro");
+  var order=[0,2,1]; /* บนขวา: คอกลม/คอวี · ล่างซ้าย: มุสลิมะห์ · ล่างขวา: คอจีน/คอปก */
+  wrap.innerHTML="";if(intro)wrap.appendChild(intro);
+  order.forEach(function(idx){
+    var s=CONFIG.SIZES[idx];if(!s)return;
+    var box=document.createElement("div");
+    box.className="size-card";
+    box.innerHTML='<div class="size-card-label">'+s.label+'</div>'+buildSizeTableHTML(s);
+    wrap.appendChild(box);
+  });
+}
 function showSizeTab(i){
   var s=CONFIG.SIZES[i];
   $("stabs").innerHTML=CONFIG.SIZES.map(function(item,j){return'<button type="button" role="tab" aria-selected="'+(i===j?"true":"false")+'" class="'+(i===j?"on":"")+'" onclick="showSizeTab('+j+')">'+item.label+'</button>'}).join("");
@@ -935,6 +980,7 @@ function showSizeTab(i){
     s.rows.map(function(r){return"<tr>"+r.map(function(v,c){return"<td>"+(c===1?"<b>"+v+"</b>":v)+"</td>"}).join("")+"</tr>"}).join("")+"</tbody>";
   $("skids").innerHTML=s.kids&&s.kids.length?'<div class="size-kids"><b>ไซส์เด็ก (รอบอกนิ้ว):</b>'+s.kids.map(function(k){return'<span>'+k+'&Prime;</span>'}).join("")+'</div>':"";
 }
+renderSizeDesktop();
 showSizeTab(0);
 $("addr").textContent=CONFIG.ADDRESS;$("mapbtn").href=CONFIG.MAP_URL;
 if(CONFIG.MAP_IMG){$("mapimg").src=CONFIG.MAP_IMG;$("mapimg").hidden=false;document.querySelector(".map svg").hidden=true}
@@ -1550,7 +1596,7 @@ function route(){
   var h=location.hash.slice(1),isG=h.indexOf("gallery")===0;
   var tabIdx={"gallery-collar":0,"gallery-style":1,"gallery-fabric":2};if(tabIdx[h]!==undefined)showTab(tabIdx[h]);
   $("home").hidden=isG;$("gallery").hidden=!isG;
-  if(isG){setActiveNav("gallery")}else{setActiveNav(h&&["svc","price","calculator","size"].indexOf(h)>-1?h:"top");if(window.rackLayout)requestAnimationFrame(window.rackLayout)}
+  if(isG){setActiveNav("gallery")}else{var navH=h==="price"?"calculator":h;setActiveNav(navH&&["svc","calculator","size"].indexOf(navH)>-1?navH:"top");if(window.rackLayout)requestAnimationFrame(window.rackLayout)}
   if(isG||!h||h==="top"){scrollTo(0,0)}else{var t=$(h);if(t)t.scrollIntoView()}
 }
 addEventListener("hashchange",route);route();

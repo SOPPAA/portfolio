@@ -91,18 +91,18 @@ test("Muslimah never adds long sleeve surcharge", function () {
   assert.strictEqual(q.lines[1].unitPrice, 260);
 });
 
-/* 5. เพิ่มกระเป๋าด้วยค่าเริ่มต้น 5 บาท/ตัว */
-test("Pocket add-on calculates +5 THB/shirt by default", function () {
+/* 5. เพิ่มกระเป๋าด้วยค่าเริ่มต้น 10 บาท/ตัว */
+test("Pocket add-on calculates +10 THB/shirt by default", function () {
   var q = P.calculateQuote([
     { styleId: "polo", sleeve: "short", hasPocket: true, qty: 10 }
   ], CFG);
-  assert.strictEqual(CFG.POCKET_EXTRA, 5);
+  assert.strictEqual(CFG.POCKET_EXTRA, 10);
   assert.strictEqual(q.hasUnpricedPocket, false);
   assert.strictEqual(q.totalPocketQty, 10);
-  assert.strictEqual(q.lines[0].pocketExtra, 5);
+  assert.strictEqual(q.lines[0].pocketExtra, 10);
   assert.strictEqual(q.lines[0].pocketUnpriced, false);
-  assert.strictEqual(q.lines[0].unitPrice, 275);
-  assert.strictEqual(q.grandTotal, 2750);
+  assert.strictEqual(q.lines[0].unitPrice, 280);
+  assert.strictEqual(q.grandTotal, 2800);
 });
 
 /* 6. เพิ่มกระเป๋าตอนตั้ง POCKET_EXTRA = null และตอนตั้งราคาเอง */
