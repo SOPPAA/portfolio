@@ -180,16 +180,16 @@ nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px
 .rack-filters button:hover,.rack-filters button.on{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
 
 .rack-box{position:relative;background:var(--bg);border:1px solid var(--ln);border-radius:24px;overflow:hidden;outline:none}
-.rack-stage{display:grid;grid-template-columns:1.35fr 1fr;min-height:540px;align-items:center}
-.rack-viewport{position:relative;width:100%;height:540px;overflow:hidden;perspective:1600px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse 75% 65% at 35% 46%,color-mix(in srgb,var(--card) 85%,transparent) 0%,transparent 70%)}
+.rack-stage{display:grid;grid-template-columns:1.35fr 1fr;min-height:590px;align-items:center}
+.rack-viewport{position:relative;width:100%;height:590px;overflow:hidden;perspective:1600px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse 75% 65% at 35% 46%,color-mix(in srgb,var(--card) 85%,transparent) 0%,transparent 70%)}
 .rack-viewport:active{cursor:grabbing}
 .rack-rail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)}
 .rack-box.detail-mode .rack-rail{opacity:0;transform:translate3d(40px,-20px,0)}
 .rack-shirts{position:absolute;inset:0;z-index:10}
-.rack-card{position:absolute;left:0;top:0;width:360px;height:424px;transform-origin:50% 4.2%;transition:transform .78s cubic-bezier(.16,1,.3,1),opacity .6s cubic-bezier(.22,1,.36,1),filter .6s cubic-bezier(.22,1,.36,1);will-change:transform,opacity,filter;cursor:pointer;user-select:none;-webkit-user-select:none}
+.rack-card{position:absolute;left:0;top:0;width:365px;height:389px;transform-origin:50% var(--hook-y,16px);transition:transform .78s cubic-bezier(.16,1,.3,1),opacity .6s cubic-bezier(.22,1,.36,1),filter .6s cubic-bezier(.22,1,.36,1);will-change:transform,opacity,filter;cursor:pointer;user-select:none;-webkit-user-select:none}
 .rack-card.is-active{cursor:zoom-in}
 .rack-card:not(.is-active):hover .rack-inner{transform:rotate(1.4deg)}
-.rack-inner{position:relative;width:100%;height:100%;transform-origin:50% 4.2%;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.rack-inner{position:relative;width:100%;height:100%;transform-origin:50% var(--hook-y,16px);transition:transform .4s cubic-bezier(.16,1,.3,1)}
 @keyframes rackSway{0%,100%{transform:rotate(-.4deg)}50%{transform:rotate(.45deg)}}
 .rack-card.is-active .rack-inner{animation:rackSway 5.8s ease-in-out infinite}
 .rack-img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 22px rgba(18,16,12,.18)) drop-shadow(0 4px 8px rgba(18,16,12,.09));transition:opacity .22s ease}
@@ -231,7 +231,7 @@ nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px
 .rack-thumb.on span{color:var(--tx);font-weight:600}
 
 .rack-dots-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;border-top:1px solid var(--ln);background:var(--card);font-size:12px;color:var(--mu)}
-.rack-dots{display:flex;gap:6px;align-items:center}
+.rack-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
 .rack-dot{width:20px;height:3px;border-radius:99px;border:0;padding:0;background:var(--ln);cursor:pointer;transition:width .3s,background .3s}
 .rack-dot.on{width:38px;background:var(--accent)}
 
@@ -240,12 +240,14 @@ nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px
 
 @media(max-width:900px){
   .rack-stage{grid-template-columns:1fr;min-height:auto}
-  .rack-viewport{height:395px}
-  .rack-card{width:246px;height:290px}
+  .rack-viewport{height:440px}
+  .rack-card{width:248px;height:264px}
   .rack-nav{left:50%;bottom:12px}
   .rack-info-col{padding:20px 20px 26px}
   .rack-box.detail-mode .rack-info{position:static;display:none}
-  .rack-dots-bar{padding:10px 16px}
+  .rack-dots-bar{padding:10px 16px;justify-content:center}
+  .rack-dot{width:14px}
+  .rack-dot.on{width:26px}
   .rack-dots-hint{display:none}
 }
 
@@ -496,10 +498,13 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
   <div class="rack-head">
     <div><div class="eye">Interactive Showcase</div><h2>รวมประเภทเสื้อที่เราทำได้</h2><p class="sub">ลาก ซ้าย-ขวา กดลูกศร หรือคลิกที่ตัวเสื้อบนราวเพื่อดูรายละเอียดและพลิกชมด้านหลัง</p></div>
     <div class="rack-filters" id="rackFilters" role="tablist" aria-label="เลือกหมวดหมู่เสื้อบนราว">
-      <button type="button" class="on" data-filter="ALL">ทั้งหมด (6)</button>
-      <button type="button" data-filter="POLO">เสื้อโปโล</button>
-      <button type="button" data-filter="JERSEY">เสื้อกีฬา</button>
-      <button type="button" data-filter="LONG SLEEVE">แขนยาว</button>
+      <button type="button" class="on" data-filter="ALL">ทั้งหมด (13)</button>
+      <button type="button" data-filter="CREW">คอกลม</button>
+      <button type="button" data-filter="VNECK">คอวี</button>
+      <button type="button" data-filter="POLO">คอปก</button>
+      <button type="button" data-filter="VPOLO">คอปกวินเทจ</button>
+      <button type="button" data-filter="MANDARIN">คอจีน</button>
+      <button type="button" data-filter="MUSLIMAH">มุสลีมะห์</button>
     </div>
   </div>
 
@@ -526,7 +531,7 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
         <div class="rack-shirts" id="rackShirts"></div>
         <div class="rack-nav" id="rackNav">
           <button type="button" class="rack-arrow" id="rackPrevBtn" aria-label="เสื้อก่อนหน้า">←</button>
-          <span class="rack-count" id="rackCount">01 / 06</span>
+          <span class="rack-count" id="rackCount">01 / 13</span>
           <button type="button" class="rack-arrow" id="rackNextBtn" aria-label="เสื้อถัดไป">→</button>
         </div>
         <div class="rack-toggle" id="rackToggle">
@@ -537,8 +542,8 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 
       <div class="rack-info-col">
         <div class="rack-info" id="rackInfo">
-          <div class="rack-meta"><span id="rackMetaIdx">01 / 06</span><span class="rack-meta-line"></span><span id="rackMetaCat">CORPORATE POLO</span></div>
-          <h3 class="rack-title" id="rackTitle">SALAM EXPRESS</h3>
+          <div class="rack-meta"><span id="rackMetaIdx">01 / 13</span><span class="rack-meta-line"></span><span id="rackMetaCat">CREW NECK · คอกลม</span></div>
+          <h3 class="rack-title" id="rackTitle">คอกลม · แขนสั้น</h3>
           <p class="rack-desc" id="rackDesc"></p>
           <div class="rack-specs">
             <div class="rack-spec-row"><span class="rack-spec-k">ทรงเสื้อ</span><span class="rack-spec-v" id="rackStyle"></span></div>
@@ -552,8 +557,8 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 
         <div class="rack-detail" id="rackDetail">
           <button type="button" class="rack-back" id="rackBackBtn">← กลับไปที่ราวแขวน</button>
-          <div class="rack-meta"><span id="rackDetailCat">CORPORATE POLO</span></div>
-          <h3 class="rack-title" id="rackDetailTitle">SALAM EXPRESS</h3>
+          <div class="rack-meta"><span id="rackDetailCat">CREW NECK · คอกลม</span></div>
+          <h3 class="rack-title" id="rackDetailTitle">คอกลม · แขนสั้น</h3>
           <p class="rack-desc" id="rackDetailDesc" style="margin-bottom:8px"></p>
           <div class="rack-thumbs">
             <button type="button" class="rack-thumb on" id="rackThumbFront" data-side="front"><img id="rackThumbFrontImg" src="" alt="ด้านหน้า"><span>ด้านหน้า (Front)</span></button>
@@ -1029,38 +1034,69 @@ showTab(0);
 
 /* --- ฟีเจอร์ราวแขวนเสื้อ Interactive (#rack) --- */
 (function(){
+  var CANVAS_W=620,STD_H=660,HOOK_Y_PX=27,VISIBLE_SLOTS=6;
   var RACK_ITEMS=[
-    {id:"salam",title:"SALAM EXPRESS",cat:"POLO",catLabel:"CORPORATE POLO",
-     desc:"เสื้อโปโลยูนิฟอร์มสีเขียวเข้มตัดครีมเบจและขลิบส้ม สไตล์โมเดิร์นสะอาดตา ออกแบบให้โลโก้โดดเด่นทั้งด้านหน้าและด้านหลัง",
-     style:"Polo Collar / แขนสั้น",fabric:"Air Mesh Dri-Fit 160 gsm",print:"Full Sublimation HD",size:"XS – 5XL (Custom Fit)",
-     front:"images/rack/salam-front.webp",back:"images/rack/salam-back.webp"},
-    {id:"splash",title:"NAVY SPLASH ART",cat:"JERSEY",catLabel:"CREATIVE JERSEY",
-     desc:"เสื้อกีฬาคอวีปกสไตล์โมเดิร์น โทนกรมท่าตัดลายสาดสีสตรีทอาร์ตสดใส พิมพ์คมชัดไล่เฉดสีเต็มตัว แห้งไว ใส่สบาย",
-     style:"V-Collar Sport Jersey",fabric:"Quick-Dry Micro 145 gsm",print:"Full Sublimation HD",size:"XS – 5XL (Athletic Cut)",
-     front:"images/rack/splash-front.webp",back:"images/rack/splash-back.webp"},
-    {id:"pasar-malam",title:"PASAR MALAM #10",cat:"JERSEY",catLabel:"MATCH DAY JERSEY",
-     desc:"เสื้อฟุตบอลโทนกรมท่าตัดเส้นทองพรีเมียม คอวีทอริบและปลายแขนขลิบสีธง ด้านหลังสกรีนชื่อ-เบอร์สีทองคมชัด",
-     style:"V-Neck Match Jersey",fabric:"Pro Honeycomb 150 gsm",print:"Full Sublimation HD",size:"XS – 5XL (Athletic Cut)",
-     front:"images/rack/pasar-malam-front.webp",back:"images/rack/pasar-malam-back.webp"},
-    {id:"roi-153",title:"ร้อย.ค.หนัก ร.153",cat:"JERSEY",catLabel:"SQUAD JERSEY",
-     desc:"เสื้อทีมสีเขียวเข้มลายพาดเฉียงตัดแถบข้างสีดำ-ขาว ดุดันและคล่องตัว พร้อมตราสัญลักษณ์หน่วยและหมายเลข 10 หน้า-หลัง",
-     style:"Crew Neck Sport Jersey",fabric:"Micro Polyester 150 gsm",print:"Full Sublimation HD",size:"XS – 5XL (Athletic Cut)",
-     front:"images/rack/roi-153-front.webp",back:"images/rack/roi-153-back.webp"},
-    {id:"pattani-polo",title:"PATTANI COMMUNITY",cat:"POLO",catLabel:"HERITAGE POLO",
-     desc:"เสื้อโปโลสีเขียว-ทอง โดดเด่นด้วยลวดลายสถาปัตยกรรมมัสยิดและลายพฤกษาสีทองบริเวณชายเสื้อ สง่างามสำหรับงานองค์กรและชุมชน",
-     style:"Polo Collar / แขนสั้น",fabric:"Micro Plus 155 gsm",print:"Full Sublimation HD",size:"XS – 5XL (Custom Fit)",
-     front:"images/rack/pattani-polo-front.webp",back:"images/rack/pattani-polo-back.webp"},
-    {id:"pattani-ls",title:"PATTANI RETRO LS",cat:"LONG SLEEVE",catLabel:"RETRO LONG SLEEVE",
-     desc:"เสื้อแขนยาวคอปกวีสไตล์เรโทร สีเหลืองทอง-เขียว พิมพ์ลายน้ำสถาปัตยกรรมปัตตานีและอักษรยาวีเต็มตัว เอกลักษณ์โดดเด่น",
-     style:"Retro V-Collar / แขนยาว",fabric:"Pro Sport Micro 155 gsm",print:"Full Sublimation HD",size:"XS – 5XL (Custom Fit)",
-     front:"images/rack/pattani-ls-front.webp",back:"images/rack/pattani-ls-back.webp"}
+    {id:"crew-short",title:"คอกลม · แขนสั้น",cat:"CREW",catLabel:"CREW NECK · คอกลม",
+     desc:"ทรงมาตรฐานใส่ง่าย คล่องตัว เหมาะกับเสื้อทีมกีฬา เสื้อกิจกรรม เสื้อกลุ่มเพื่อน และงานอีเวนต์ พิมพ์ลาย Sublimation สีคมชัดทั้งตัว",
+     style:"คอกลม / แขนสั้น (ตัดต่อแขนมาตรฐาน)",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / รังผึ้ง (เลือกเนื้อผ้าได้)",size:"S – 4L (มีไซส์เด็ก 26–34\")",
+     front:"images/rack/crew-short-front.webp",back:"images/rack/crew-short-back.webp",w:620,h:660},
+    {id:"crew-short-slope",title:"คอกลม · แขนสั้นสโลป",cat:"CREW",catLabel:"CREW NECK · RAGLAN",
+     desc:"คอกลมทรงแขนสโลป (Raglan) เย็บต่อช่วงไหล่เฉียงช่วยให้ขยับแขนคล่องตัวมากขึ้น ดูสปอร์ตและใส่เล่นลายตัดสีช่วงไหล่ได้สวย",
+     style:"คอกลม / แขนสั้นสโลป",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / รังผึ้ง (เลือกเนื้อผ้าได้)",size:"S – 4L (มีไซส์เด็ก 26–34\")",
+     front:"images/rack/crew-short-slope-front.webp",back:"images/rack/crew-short-slope-back.webp",w:620,h:660},
+    {id:"crew-long",title:"คอกลม · แขนยาว",cat:"CREW",catLabel:"CREW NECK · LONG SLEEVE",
+     desc:"เสื้อคอกลมแขนยาวกันแดดกันลมได้ดี เหมาะสำหรับงานกลางแจ้ง ทีมแคมป์ปิ้ง ชุดตาดีกา และทีมงานภาคสนาม พิมพ์ลายเต็มตัวถึงปลายแขน",
+     style:"คอกลม / แขนยาว",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / รังผึ้ง (เลือกเนื้อผ้าได้)",size:"S – 4L (มีไซส์เด็ก 26–34\")",
+     front:"images/rack/crew-long-front.webp",back:"images/rack/crew-long-back.webp",w:620,h:660},
+    {id:"vneck-short",title:"คอวี · แขนสั้น",cat:"VNECK",catLabel:"V-NECK · คอวี",
+     desc:"ทรงคอวีช่วยเปิดช่วงคอให้ดูโปร่ง ระบายอากาศได้ดี ใส่แล้วดูเพรียวคล่องตัว เป็นทรงยอดนิยมสำหรับทีมฟุตบอลและเสื้อแข่งกีฬา",
+     style:"คอวี / แขนสั้น",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / รังผึ้ง (เลือกเนื้อผ้าได้)",size:"S – 4L (มีไซส์เด็ก 26–34\")",
+     front:"images/rack/vneck-short-front.webp",back:"images/rack/vneck-short-back.webp",w:620,h:660},
+    {id:"vneck-short-slope",title:"คอวี · แขนสั้นสโลป",cat:"VNECK",catLabel:"V-NECK · RAGLAN",
+     desc:"ผสมผสานคอวีสปอร์ตเข้ากับไหล่สโลป (Raglan) ใส่สบายไม่รั้งหัวไหล่ เหมาะกับเสื้อแข่งที่ต้องการดีไซน์ไล่สีหรือแบ่งโทนแขนเด่นชัด",
+     style:"คอวี / แขนสั้นสโลป",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / รังผึ้ง (เลือกเนื้อผ้าได้)",size:"S – 4L (มีไซส์เด็ก 26–34\")",
+     front:"images/rack/vneck-short-slope-front.webp",back:"images/rack/vneck-short-slope-back.webp",w:620,h:660},
+    {id:"vneck-long",title:"คอวี · แขนยาว",cat:"VNECK",catLabel:"V-NECK · LONG SLEEVE",
+     desc:"เสื้อคอวีแขนยาวสำหรับทีมผู้รักษาประตู ทีมออกทริป หรืองานกิจกรรมกลางแจ้ง ให้ความคล่องตัวพร้อมปกป้องแขนจากแสงแดด",
+     style:"คอวี / แขนยาว",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / รังผึ้ง (เลือกเนื้อผ้าได้)",size:"S – 4L (มีไซส์เด็ก 26–34\")",
+     front:"images/rack/vneck-long-front.webp",back:"images/rack/vneck-long-back.webp",w:620,h:660},
+    {id:"polo-short",title:"คอปก · แขนสั้น",cat:"POLO",catLabel:"POLO COLLAR · คอปก",
+     desc:"เสื้อคอปกกระดุมสุภาพเรียบร้อย เหมาะสำหรับยูนิฟอร์มองค์กร ร้านค้า โรงเรียน และทีมงานที่ต้องการภาพลักษณ์เป็นทางการแต่ยังระบายอากาศดี",
+     style:"คอปกติดกระดุม / แขนสั้น",fabric:"จุติไมโคร / ไมโครเรียบ / เม็ดข้าวโพด (เลือกเนื้อผ้าได้)",size:"SS – 4L (มีไซส์เด็ก 28–34\")",
+     front:"images/rack/polo-short-front.webp",back:"images/rack/polo-short-back.webp",w:620,h:660},
+    {id:"polo-short-slope",title:"คอปก · แขนสั้นสโลป",cat:"POLO",catLabel:"POLO COLLAR · RAGLAN",
+     desc:"เสื้อคอปกทรงไหล่สโลป ให้ลุคกึ่งทางการผสมความสปอร์ต เคลื่อนไหวช่วงไหล่สบายขึ้น เหมาะกับเสื้อทีมสต๊าฟและชุดกิจกรรมองค์กร",
+     style:"คอปกติดกระดุม / แขนสั้นสโลป",fabric:"จุติไมโคร / ไมโครเรียบ / เม็ดข้าวโพด (เลือกเนื้อผ้าได้)",size:"SS – 4L (มีไซส์เด็ก 28–34\")",
+     front:"images/rack/polo-short-slope-front.webp",back:"images/rack/polo-short-slope-back.webp",w:620,h:660},
+    {id:"vpolo-short",title:"คอปกวินเทจ · แขนสั้น",cat:"VPOLO",catLabel:"VINTAGE POLO · คอปกวินเทจ",
+     desc:"คอปกเปิดทรงวีไม่มีกระดุม สไตล์เรโทรคลาสสิก ใส่ง่ายไม่ต้องกลัดกระดุม กำลังฮิตสำหรับเสื้อทีมฟุตบอล เสื้อรุ่น และงานออกแบบแนวสตรีท",
+     style:"คอวีปกวินเทจ / แขนสั้น",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / ริ้วเงา (เลือกเนื้อผ้าได้)",size:"SS – 4L (มีไซส์เด็ก 28–34\")",
+     front:"images/rack/vpolo-short-front.webp",back:"images/rack/vpolo-short-back.webp",w:620,h:660},
+    {id:"vpolo-short-slope",title:"คอปกวินเทจ · แขนสั้นสโลป",cat:"VPOLO",catLabel:"VINTAGE POLO · RAGLAN",
+     desc:"คอวีปกวินเทจจับคู่ไหล่สโลป เพิ่มมิติช่วงบ่าและแขนเสื้อให้ดูมีสไตล์โดดเด่นแบบเสื้อบอลยุคคลาสสิก พิมพ์ลายได้ไร้รอยต่อ",
+     style:"คอวีปกวินเทจ / แขนสั้นสโลป",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / ริ้วเงา (เลือกเนื้อผ้าได้)",size:"SS – 4L (มีไซส์เด็ก 28–34\")",
+     front:"images/rack/vpolo-short-slope-front.webp",back:"images/rack/vpolo-short-slope-back.webp",w:620,h:660},
+    {id:"vpolo-long-slope",title:"คอปกวินเทจ · แขนยาวสโลป",cat:"VPOLO",catLabel:"VINTAGE POLO · LONG SLEEVE",
+     desc:"ทรงเรโทรแขนยาวไหล่สโลป คอวีปกไม่ติดกระดุม ใส่เท่มีเอกลักษณ์ เหมาะกับเสื้อทีมวัฒนธรรม เสื้อชุมชน และคอลเลกชันพิเศษ",
+     style:"คอวีปกวินเทจ / แขนยาวสโลป",fabric:"ไมโครเรียบ / เม็ดข้าวสาร / ริ้วเงา (เลือกเนื้อผ้าได้)",size:"SS – 4L (มีไซส์เด็ก 28–34\")",
+     front:"images/rack/vpolo-long-slope-front.webp",back:"images/rack/vpolo-long-slope-back.webp",w:620,h:660},
+    {id:"mandarin-long",title:"คอจีน · แขนยาว",cat:"MANDARIN",catLabel:"MANDARIN COLLAR · คอจีน",
+     desc:"เสื้อคอตั้งทรงคอจีนผ่าหน้าติดกระดุม ดูสุภาพมีเอกลักษณ์สไตล์มลายู-ร่วมสมัย เหมาะสำหรับชุดองค์กร ชมรม ชุดตาดีกา และงานพิธีการ (ไม่มีแขนสโลป)",
+     style:"คอจีน / แขนยาว (มีแบบแขนสั้นด้วย)",fabric:"จุติไมโคร / ไมโครเรียบ / ลูกกอล์ฟ (เลือกเนื้อผ้าได้)",size:"SS – 4L (มีไซส์เด็ก 28–34\")",
+     front:"images/rack/mandarin-long-front.webp",back:"images/rack/mandarin-long-back.webp",w:620,h:660},
+    {id:"muslimah",title:"ทรงมุสลีมะห์",cat:"MUSLIMAH",catLabel:"MUSLIMAH · แขนยาว",
+     desc:"แพทเทิร์นสุภาพสตรีมุสลิมโดยเฉพาะ ชายเสื้อยาวคลุมสะโพก (ยาว 32–34 นิ้ว) ทรงบานพลิ้วไม่รัดรูป มาพร้อมแขนยาวเต็มตัว (ไม่มีแขนสั้น/สโลป)",
+     style:"ทรงมุสลีมะห์ (คอวี / แขนยาว / ชายยาว)",fabric:"ไมโครเรียบ / เม็ดข้าวสาร (เบาสบาย ไม่แนบตัว)",size:"S – 5L (ความยาว 32–34\")",
+     front:"images/rack/muslimah-front.webp",back:"images/rack/muslimah-back.webp",w:620,h:920}
   ];
+
+  var allBtn=document.querySelector('#rackFilters button[data-filter="ALL"]');
+  if(allBtn)allBtn.textContent="ทั้งหมด ("+RACK_ITEMS.length+")";
 
   var box=$("rackBox"),vp=$("rackViewport"),shirtsEl=$("rackShirts"),dotsEl=$("rackDots");
   var railBar=$("rackRailBar"),railHi=$("rackRailHighlight"),railL=$("rackRailLeft"),railR=$("rackRailRight");
   if(!box||!vp||!shirtsEl)return;
 
-  var HOOK_Y_RATIO=0.042;
   var curFilter="ALL",items=RACK_ITEMS.slice(),active=0,isDetail=false,wheelLock=false,didSwipe=false;
   var exiting=new Set(),wrapTimers=[];
 
@@ -1068,11 +1104,14 @@ showTab(0);
   function clearTimers(){wrapTimers.forEach(clearTimeout);wrapTimers=[];exiting.clear()}
 
   function metrics(){
-    var rect=vp.getBoundingClientRect(),vw=rect.width||640,vh=rect.height||540,mob=window.innerWidth<=900;
-    var cw=mob?246:360,ch=mob?290:424,hx=cw*.5,hy=ch*HOOK_Y_RATIO;
-    var sx=mob?vw*.34:vw*.29,sy=mob?16+hy:(vh-ch)*.34+hy;
+    var rect=vp.getBoundingClientRect(),vw=rect.width||640,vh=rect.height||590,mob=window.innerWidth<=900;
+    var cw=mob?248:365,ch=cw*(STD_H/CANVAS_W),hx=cw*.5,hy=cw*(HOOK_Y_PX/CANVAS_W);
+    var sx=mob?vw*.34:vw*.29,sy=(mob?16:32)+hy;
     var ex=vw*(mob?.95:.96),ey=sy+(mob?46:74);
     return{vw:vw,vh:vh,mob:mob,cw:cw,ch:ch,hx:hx,hy:hy,sx:sx,sy:sy,ex:ex,ey:ey};
+  }
+  function cardHeight(item,m){
+    return m.cw*((item&&item.h?item.h:STD_H)/(item&&item.w?item.w:CANVAS_W));
   }
 
   function applySlot(card,offset,total,m){
@@ -1080,13 +1119,14 @@ showTab(0);
       card.style.transform="translate3d("+(m.sx-m.hx)+"px,"+(m.sy-m.hy)+"px,0) scale(1) rotateY(0deg)";
       card.style.opacity="1";card.style.filter="brightness(1)";card.style.zIndex="30";card.style.pointerEvents="auto";
     }else{
-      var step=Math.min(offset/Math.max(4.6,total-.3),1);
+      var vis=Math.min(VISIBLE_SLOTS,Math.max(1,total-1));
+      var step=Math.min(offset/Math.max(4.6,vis+.4),1);
       var eased=1-Math.pow(1-step,1.32),t=.24+eased*.70;
       var ax=m.sx+(m.ex-m.sx)*t,ay=m.sy+(m.ey-m.sy)*t;
       var sc=Math.max(.46,.80-(offset-1)*.068),br=Math.max(.76,.96-(offset-1)*.045);
       card.style.transform="translate3d("+(ax-m.hx)+"px,"+(ay-m.hy)+"px,0) scale("+sc+") rotateY(-28deg)";
-      card.style.opacity=offset>6?"0":"1";card.style.filter="brightness("+br+")";
-      card.style.zIndex=String(25-offset);card.style.pointerEvents=offset>6?"none":"auto";
+      card.style.opacity=offset>VISIBLE_SLOTS?"0":"1";card.style.filter="brightness("+br+")";
+      card.style.zIndex=String(25-offset);card.style.pointerEvents=offset>VISIBLE_SLOTS?"none":"auto";
     }
   }
 
@@ -1098,6 +1138,7 @@ showTab(0);
   function layout(){
     var m=metrics();
     if(m.vw<40)return;
+    shirtsEl.style.setProperty("--hook-y",m.hy.toFixed(2)+"px");
     var slope=(m.ey-m.sy)/Math.max(1,m.ex-m.sx),ext=m.mob?38:64;
     var lx1=m.sx-ext,ly1=m.sy-ext*slope;
     railBar.setAttribute("x1",lx1);railBar.setAttribute("y1",ly1);railBar.setAttribute("x2",m.ex);railBar.setAttribute("y2",m.ey);
@@ -1107,10 +1148,15 @@ showTab(0);
     var cards=shirtsEl.querySelectorAll(".rack-card"),total=cards.length;
     cards.forEach(function(card,idx){
       var off=(idx-active+total)%total;
+      var ch=cardHeight(items[idx],m);
+      card.style.width=m.cw+"px";card.style.height=ch.toFixed(1)+"px";
       card.classList.toggle("is-active",off===0);
       if(isDetail){
         if(off===0){
-          var cx=m.vw*.50-m.hx,cy=(m.vh-m.ch)*.42,ds=m.mob?1:1.06;
+          var availH=m.vh-(m.mob?74:84);
+          var ds=Math.min(m.mob?.98:1.06,availH/ch);
+          var visH=ch*ds,targetTop=Math.max(m.mob?10:12,(availH-visH)*.48);
+          var cy=targetTop-m.hy*(1-ds),cx=m.vw*.50-m.hx;
           card.style.transform="translate3d("+cx+"px,"+cy+"px,0) scale("+ds+")";
           card.style.opacity="1";card.style.filter="brightness(1)";card.style.zIndex="50";card.style.pointerEvents="auto";
         }else{
@@ -1152,7 +1198,7 @@ showTab(0);
     var m=metrics(),off=(idx-active+total)%total;
     card.style.transition="none";applySlot(card,off,total,m);card.style.opacity="0";
     void card.offsetWidth;card.style.transition="";
-    if(off<=6)card.style.opacity="1";
+    if(off<=VISIBLE_SLOTS)card.style.opacity="1";
   }
 
   function stepBy(dir){
