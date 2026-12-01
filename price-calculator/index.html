@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คำนวณราคาเสื้อพิมพ์ลาย — IDEA SPORT pattani</title>
+<meta name="theme-color" content="#123F1B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Pattaya&family=Zen+Antique&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1) สี / ธีม — ใช้ชุดตัวแปรเดียวกับเว็บหลัก IDEA SPORT (สว่าง / มืด)
+   ===================================================================== */
+:root{
+  --mint:#BDD3A7; --dark:#123F1B; --cream:#E8EDD6; --matcha:#90AD2E;
+  --bg:#E8EDD6; --card:#F6F8EC; --tx:#123F1B; --mu:#4f6552; --ln:#cbd6b0;
+  --btn-bg:#123F1B; --btn-tx:#E8EDD6; --accent:#3f5a12;
+  --nav-bg:rgba(232,237,214,.94);
+  --surface:#ffffff;
+  --warn-bg:#FFF6DB; --warn-bd:#E5B94C; --warn-tx:#6E4B00;
+  --info-bg:rgba(144,173,46,.14); --info-bd:rgba(63,90,18,.28);
+  --danger:#b83227;
+  --line-green:#06C755; --fb-blue:#1877F2;
+  --shadow:0 10px 28px rgba(18,63,27,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#0d1f11; --card:#14301a; --tx:#E8EDD6; --mu:#a9b9a3; --ln:#25472b;
+  --btn-bg:#BDD3A7; --btn-tx:#123F1B; --accent:#90AD2E;
+  --nav-bg:rgba(18,63,27,.94);
+  --surface:#102715;
+  --warn-bg:#382b0c; --warn-bd:#b58822; --warn-tx:#ffe08a;
+  --info-bg:rgba(144,173,46,.16); --info-bd:rgba(189,211,167,.28);
+  --danger:#ff7b72;
+  --shadow:0 12px 30px rgba(0,0,0,.32);
+}
+
+/* =====================================================================
+   2) พื้นฐาน & Layout
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Prompt,"Noto Sans Thai",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--tx);
+  line-height:1.6;
+  min-height:100vh;
+  transition:background .25s,color .25s;
+}
+button,input{font-family:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:30;
+  background:var(--nav-bg);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--ln);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:66px;padding:10px 0;
+}
+.brand-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.shop{
+  display:inline-flex;align-items:baseline;gap:.16em;
+  font-size:clamp(20px,3vw,26px);line-height:1.15;text-decoration:none;
+}
+.shop .z{font-family:"Zen Antique",serif;letter-spacing:.03em;color:var(--tx)}
+.shop .p{font-family:Pattaya,sans-serif;color:var(--matcha);font-size:.9em}
+.proto-tag{
+  display:inline-flex;align-items:center;
+  padding:3px 11px;border-radius:999px;
+  font-size:12px;font-weight:500;
+  background:var(--info-bg);color:var(--accent);
+  border:1px solid var(--info-bd);
+}
+
+/* Theme switch (ตรงกับเว็บหลัก) */
+#theme{
+  height:36px;padding:4px 10px;border-radius:999px;
+  background:#F7F9EC;border:1px solid rgba(23,63,30,.18);
+  display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+  transition:transform .15s,border-color .2s;
+}
+#theme:active{transform:scale(.97)}
+#theme svg{width:18px;height:18px;display:block;transition:color .2s}
+#theme .ic-moon{color:rgba(23,63,30,.22)}
+#theme .ic-sun{color:#173F1E}
+:root[data-theme="dark"] #theme .ic-moon{color:#173F1E}
+:root[data-theme="dark"] #theme .ic-sun{color:rgba(23,63,30,.22)}
+
+/* Page intro */
+.page-head{padding:32px 0 22px}
+.eye{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.page-head h1{
+  font-size:clamp(24px,3.6vw,34px);
+  line-height:1.25;margin:4px 0 8px;font-weight:600;
+}
+.page-head p{margin:0;color:var(--mu);font-size:14.5px;max-width:640px}
+
+/* Main 2-column grid */
+.calc-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
+  gap:22px;
+  align-items:start;
+  padding-bottom:56px;
+}
+@media(max-width:880px){
+  .calc-grid{grid-template-columns:1fr;gap:18px}
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--ln);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.card + .card{margin-top:18px}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:16px;
+}
+.card-title{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.card-sub{font-size:13px;color:var(--mu);margin:2px 0 0}
+
+/* =====================================================================
+   3) ส่วนเลือกสเปกเสื้อ (Item Builder)
+   ===================================================================== */
+.field{margin-bottom:18px}
+.field:last-of-type{margin-bottom:20px}
+.field-label{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:13.5px;font-weight:600;margin-bottom:9px;
+}
+.field-hint{font-size:12px;font-weight:400;color:var(--mu)}
+
+/* Grid เลือกแบบเสื้อ 6 แบบ */
+.style-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+}
+@media(max-width:520px){
+  .style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.style-opt{
+  position:relative;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:11px 13px;
+  border-radius:14px;
+  border:1.5px solid var(--ln);
+  background:var(--surface);
+  color:var(--tx);
+  cursor:pointer;text-align:left;
+  transition:border-color .18s,background .18s,transform .12s,box-shadow .18s;
+}
+.style-opt:hover{border-color:var(--accent)}
+.style-opt:active{transform:scale(.985)}
+.style-opt .st-name{font-size:14.5px;font-weight:600;line-height:1.25}
+.style-opt .st-price{font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.style-opt.on{
+  background:var(--btn-bg);
+  color:var(--btn-tx);
+  border-color:var(--btn-bg);
+  box-shadow:0 6px 16px rgba(18,63,27,.16);
+}
+.style-opt.on .st-price{color:var(--btn-tx);opacity:.82}
+
+/* เลือกความยาวแขน + เพิ่มกระเป๋า (แถวคู่พร้อมเส้นคั่น) */
+.split-row{
+  display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);
+  gap:16px;align-items:start;margin-bottom:18px;
+}
+.split-col{min-width:0}
+.split-col.with-divider{border-left:1.5px solid var(--ln);padding-left:16px}
+@media(max-width:600px){
+  .split-row{grid-template-columns:1fr;gap:16px}
+  .split-col.with-divider{border-left:0;border-top:1px solid var(--ln);padding-left:0;padding-top:16px}
+}
+.seg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-btn{
+  min-height:46px;padding:8px 10px;border-radius:12px;
+  border:1.5px solid var(--ln);
+  background:var(--surface);color:var(--tx);
+  font-size:13.5px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  transition:border-color .18s,background .18s,color .18s;
+}
+.seg-btn:hover{border-color:var(--accent)}
+.seg-btn.on{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
+.seg-btn small{font-size:11.5px;opacity:.82}
+
+.sleeve-locked{
+  min-height:46px;padding:9px 12px;border-radius:12px;
+  background:var(--info-bg);
+  border:1px solid var(--info-bd);
+  color:var(--tx);font-size:12.5px;line-height:1.4;
+  display:flex;align-items:center;gap:8px;
+}
+.sleeve-locked b{font-weight:600}
+
+/* Toggle เพิ่มกระเป๋า */
+.addon-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;min-height:46px;padding:8px 12px;border-radius:12px;
+  border:1.5px solid var(--ln);background:var(--surface);
+  cursor:pointer;user-select:none;
+  transition:border-color .18s,background .18s;
+}
+.addon-toggle:hover{border-color:var(--accent)}
+.addon-toggle.on{
+  border-color:var(--accent);
+  background:var(--info-bg);
+}
+.addon-left{display:flex;align-items:center;gap:8px;min-width:0}
+.addon-toggle input{
+  width:19px;height:19px;margin:0;accent-color:var(--dark);cursor:pointer;flex:none;
+}
+:root[data-theme="dark"] .addon-toggle input{accent-color:var(--matcha)}
+.addon-title{font-size:13.5px;font-weight:600;display:block;line-height:1.25;white-space:nowrap}
+.addon-badge{
+  font-size:12px;font-weight:600;white-space:nowrap;
+  padding:4px 10px;border-radius:999px;
+  background:var(--dark);border:1px solid var(--dark);color:var(--cream);
+}
+:root[data-theme="dark"] .addon-badge{
+  background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg);
+}
+
+/* ช่องจำนวน + ปุ่มลัด */
+.qty-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.stepper{
+  display:inline-flex;align-items:center;
+  border:1.5px solid var(--ln);border-radius:12px;
+  background:var(--surface);overflow:hidden;
+}
+.stepper button{
+  width:42px;height:42px;border:0;background:transparent;
+  color:var(--tx);font-size:18px;font-weight:600;cursor:pointer;
+  display:grid;place-items:center;transition:background .15s;
+}
+.stepper button:hover{background:var(--info-bg)}
+.stepper input{
+  width:68px;height:42px;border:0;border-inline:1px solid var(--ln);
+  background:transparent;color:var(--tx);text-align:center;
+  font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;
+  -moz-appearance:textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.quick-qty{display:flex;gap:6px;flex-wrap:wrap}
+.quick-qty button{
+  height:36px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--ln);background:var(--bg);color:var(--tx);
+  font-size:12.5px;font-weight:500;cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.quick-qty button:hover{border-color:var(--accent);background:var(--info-bg)}
+.btn-qty-clear{
+  height:42px;padding:0 13px;border-radius:12px;
+  border:1.5px solid var(--ln);background:transparent;color:var(--mu);
+  font-size:13px;font-weight:500;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.btn-qty-clear:hover{color:var(--danger);border-color:var(--danger);background:rgba(184,50,39,.08)}
+.field-note{
+  margin:8px 0 0;font-size:12.5px;color:var(--mu);
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 20px;border-radius:999px;
+  background:var(--btn-bg);color:var(--btn-tx);
+  text-decoration:none;font-weight:500;font-size:14px;
+  border:1.5px solid var(--btn-bg);cursor:pointer;
+  transition:transform .14s,opacity .16s,background .16s,border-color .16s;
+}
+.btn:hover{opacity:.93}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btn.o{background:transparent;color:var(--tx);border-color:var(--ln)}
+.btn.o:hover:not(:disabled){border-color:var(--tx);background:var(--info-bg)}
+.btn.sm{min-height:34px;padding:5px 13px;font-size:12.5px}
+.btn svg{width:17px;height:17px;flex:none}
+.builder-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.builder-actions .btn-add{flex:1 1 200px}
+
+/* =====================================================================
+   4) รายการเสื้อที่เลือก (Selected Items List)
+   ===================================================================== */
+.item-list{display:flex;flex-direction:column;gap:10px}
+.empty-box{
+  text-align:center;padding:28px 18px;
+  border:1.5px dashed var(--ln);border-radius:16px;
+  color:var(--mu);font-size:14px;
+}
+.empty-box p{margin:0 0 12px}
+
+.item-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px 12px;
+  align-items:center;
+  padding:13px 14px;
+  border-radius:14px;
+  background:var(--surface);
+  border:1px solid var(--ln);
+}
+.item-info{min-width:0}
+.item-name{font-size:15px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.item-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+.tag{
+  display:inline-flex;align-items:center;
+  padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:500;
+  background:var(--bg);border:1px solid var(--ln);color:var(--mu);
+}
+.tag.hi{background:var(--info-bg);border-color:var(--info-bd);color:var(--accent)}
+.tag.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-tx)}
+.item-unit{font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+
+.item-controls{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;
+}
+.mini-stepper{
+  display:inline-flex;align-items:center;
+  border:1px solid var(--ln);border-radius:10px;background:var(--card);overflow:hidden;
+}
+.mini-stepper button{
+  width:32px;height:32px;border:0;background:transparent;
+  color:var(--tx);font-size:16px;font-weight:600;cursor:pointer;
+}
+.mini-stepper button:hover{background:var(--info-bg)}
+.mini-stepper input{
+  width:46px;height:32px;border:0;border-inline:1px solid var(--ln);
+  background:transparent;color:var(--tx);text-align:center;
+  font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;
+  -moz-appearance:textfield;
+}
+.mini-stepper input::-webkit-outer-spin-button,
+.mini-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.item-sub{
+  min-width:78px;text-align:right;
+  font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;
+}
+.btn-del{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--ln);background:transparent;
+  color:var(--mu);font-size:18px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;transition:color .15s,border-color .15s,background .15s;
+}
+.btn-del:hover{color:var(--danger);border-color:var(--danger);background:rgba(184,50,39,.08)}
+
+@media(max-width:520px){
+  .item-row{grid-template-columns:1fr}
+  .item-controls{justify-content:space-between;padding-top:6px;border-top:1px dashed var(--ln)}
+}
+
+/* =====================================================================
+   5) กล่องสรุปราคา (Sticky Summary Card)
+   ===================================================================== */
+.summary-sticky{position:sticky;top:86px}
+@media(max-width:880px){.summary-sticky{position:static}}
+
+.tier-bar{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-bottom:14px;
+}
+.stat-box{
+  padding:12px 14px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--ln);
+}
+.stat-box .k{display:block;font-size:12px;color:var(--mu)}
+.stat-box .v{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px}
+.stat-box.accent{background:var(--info-bg);border-color:var(--info-bd)}
+.stat-box.accent .v{color:var(--accent)}
+
+.alert-warn{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 14px;border-radius:14px;margin-bottom:14px;
+  background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn-tx);
+  font-size:13px;line-height:1.5;
+}
+.alert-warn svg{width:19px;height:19px;flex:none;margin-top:1px}
+
+.sum-lines{
+  border-block:1px solid var(--ln);
+  padding:10px 0;margin-bottom:14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.sum-line{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:13.5px;
+}
+.sum-line .sl-name{color:var(--tx);min-width:0}
+.sum-line .sl-meta{display:block;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.sum-line .sl-val{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum-empty{font-size:13.5px;color:var(--mu);text-align:center;padding:12px 0}
+
+.total-box{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:16px 18px;border-radius:16px;
+  background:var(--dark);color:var(--cream);
+  margin-bottom:12px;
+}
+.total-box .t-label{font-size:14px;opacity:.9}
+.total-box .t-val{font-size:clamp(24px,3.2vw,30px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.total-box .t-unit{font-size:14px;font-weight:500;margin-left:4px;opacity:.9}
+
+.sum-note{
+  font-size:12.5px;color:var(--mu);margin:0 0 14px;line-height:1.55;
+}
+.sum-note .pocket-note{color:var(--warn-tx);background:var(--warn-bg);border:1px solid var(--warn-bd);padding:8px 11px;border-radius:10px;display:block;margin-bottom:8px}
+
+.export-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  margin-bottom:16px;
+}
+@media(max-width:460px){.export-actions{grid-template-columns:1fr}}
+
+/* Contact shop buttons */
+.contact-box{
+  border-top:1px solid var(--ln);
+  padding-top:14px;
+}
+.contact-title{
+  font-size:12.5px;color:var(--mu);margin:0 0 10px;text-align:center;
+}
+.contact-btns{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
+@media(max-width:420px){.contact-btns{grid-template-columns:1fr}}
+.btn-line{
+  background:var(--line-green);border-color:var(--line-green);color:#fff;
+}
+.btn-fb{
+  background:var(--fb-blue);border-color:var(--fb-blue);color:#fff;
+}
+.contact-tel{
+  margin-top:10px;text-align:center;font-size:12.5px;color:var(--mu);
+}
+.contact-tel a{text-decoration:none;font-weight:500;color:var(--tx)}
+.contact-tel a:hover{text-decoration:underline}
+
+/* Toast notification */
+.toast{
+  position:fixed;left:50%;top:78px;z-index:60;
+  transform:translateX(-50%) translateY(-12px);
+  opacity:0;pointer-events:none;
+  background:var(--dark);color:var(--cream);
+  border:1px solid rgba(189,211,167,.35);
+  padding:10px 18px;border-radius:999px;
+  font-size:13.5px;font-weight:500;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+  transition:opacity .22s ease,transform .22s ease;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.toast button{
+  background:var(--matcha);color:var(--dark);border:0;border-radius:999px;
+  padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer;
+}
+
+/* Modal preview JPEG */
+.modal{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(0,0,0,.76);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal.on{display:flex}
+.modal-box{
+  background:var(--card);border:1px solid var(--ln);border-radius:20px;
+  max-width:560px;width:100%;max-height:90vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 18px;border-bottom:1px solid var(--ln);
+}
+.modal-head h3{margin:0;font-size:16px;font-weight:600}
+.modal-close{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);
+  background:transparent;color:var(--tx);font-size:20px;cursor:pointer;display:grid;place-items:center;
+}
+.modal-body{padding:16px;overflow:auto;background:var(--bg);text-align:center}
+.modal-body img{max-width:100%;height:auto;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.modal-foot{
+  padding:12px 18px;border-top:1px solid var(--ln);
+  display:flex;justify-content:flex-end;gap:10px;
+}
+
+footer{
+  padding:20px 0 32px;text-align:center;font-size:12.5px;color:var(--mu);
+  border-top:1px solid var(--ln);
+}
+</style>
+</head>
+<body>
+
+<!-- =============== HEADER =============== -->
+<header>
+  <div class="w">
+    <div class="nav">
+      <div class="brand-wrap">
+        <span class="shop" aria-label="IDEA SPORT pattani"><span class="z">IDEA SPORT</span><span class="p">pattani</span></span>
+        <span class="proto-tag">คำนวณราคาเบื้องต้น</span>
+      </div>
+      <button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สว่าง / มืด">
+        <svg class="ic-moon" viewBox="0 0 137.24 137.21" fill="currentColor" aria-hidden="true"><path d="M137.24,68.6c0,37.9-30.74,68.6-68.6,68.6S0,106.51,0,68.6,30.74,0,68.64,0c2.31,0,4.62.1,6.85.35C47.69,3.39,26.05,26.96,26.05,55.6c0,30.7,24.9,55.6,55.6,55.6,28.64,0,52.2-21.64,55.25-49.44.24,2.27.35,4.55.35,6.85Z"/><polygon points="68.44 14.43 86.07 38.7 114.6 29.43 96.97 53.7 114.6 77.96 86.07 68.69 68.44 92.96 68.44 62.96 39.92 53.7 68.44 44.43 68.44 14.43"/><polygon points="87.74 7.45 90.88 11.76 95.96 10.11 92.82 14.43 95.96 18.75 90.88 17.1 87.74 21.42 87.74 16.08 82.66 14.43 87.74 12.78 87.74 7.45"/><polygon points="83.68 91.43 86.82 95.75 91.9 94.1 88.76 98.42 91.9 102.74 86.82 101.09 83.68 105.41 83.68 100.07 78.6 98.42 83.68 96.77 83.68 91.43"/><polygon points="46.56 66.44 49.7 70.76 54.78 69.11 51.64 73.43 54.78 77.75 49.7 76.1 46.56 80.42 46.56 75.08 41.49 73.43 46.56 71.78 46.56 66.44"/><polygon points="122.88 41.88 126.02 46.2 131.1 44.55 127.96 48.86 131.1 53.18 126.02 51.53 122.88 55.85 122.88 50.51 117.8 48.86 122.88 47.21 122.88 41.88"/></svg>
+        <svg class="ic-sun" viewBox="0 0 140.36 140.36" fill="currentColor" aria-hidden="true"><circle cx="70.18" cy="70.18" r="44.89"/><path d="M70.18,0l-12.1,20.96c4.22-1.08,8.35-1.7,12.1-1.63,4.37.07,8.06.5,12.1,1.63L70.18,0Z"/><path d="M119.8,20.56l-23.38,6.26c3.75,2.22,7.1,4.7,9.71,7.41,3.04,3.14,5.35,6.05,7.41,9.71l6.26-23.38Z"/><path d="M140.36,70.18l-20.96-12.1c1.08,4.22,1.7,8.35,1.63,12.1-.07,4.37-.5,8.06-1.63,12.1l20.96-12.1Z"/><path d="M119.8,119.8l-6.26-23.38c-2.22,3.75-4.7,7.1-7.41,9.71-3.14,3.04-6.05,5.35-9.71,7.41l23.38,6.26Z"/><path d="M70.18,140.36l12.1-20.96c-4.22,1.08-8.35,1.7-12.1,1.63-4.37-.07-8.06-.5-12.1-1.63l12.1,20.96Z"/><path d="M20.56,119.8l23.38-6.26c-3.75-2.22-7.1-4.7-9.71-7.41-3.04-3.14-5.35-6.05-7.41-9.71l-6.26,23.38Z"/><path d="M0,70.18l20.96,12.1c-1.08-4.22-1.7-8.35-1.63-12.1.07-4.37.5-8.06,1.63-12.1L0,70.18Z"/><path d="M20.56,20.56l6.26,23.38c2.22-3.75,4.7-7.1,7.41-9.71,3.14-3.04,6.05-5.35,9.71-7.41l-23.38-6.26Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- =============== MAIN =============== -->
+<main class="w">
+  <div class="page-head">
+    <div class="eye">Sublimation Price Estimator</div>
+    <h1>คำนวณราคาเสื้อพิมพ์ลายเบื้องต้น</h1>
+    <p>เลือกแบบเสื้อที่ต้องการคละกันได้ทุกทรง ระบบจะนับจำนวนเสื้อรวมทั้งออเดอร์เพื่อคำนวณเรทราคาให้อัตโนมัติ พร้อมบันทึกใบประเมินราคาเป็นภาพส่งให้ทีมหรือร้านได้ทันที</p>
+  </div>
+
+  <div class="calc-grid">
+    <!-- ========== ฝั่งซ้าย: เลือกรายการ + รายการที่เลือก ========== -->
+    <div>
+      <section class="card" aria-label="เพิ่มรายการเสื้อ">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">1. เลือกแบบเสื้อและจำนวน</h2>
+            <p class="card-sub">คละแบบเสื้อ แขนสั้น/ยาว และเพิ่มกระเป๋าได้ในออเดอร์เดียวกัน</p>
+          </div>
+        </div>
+
+        <!-- แบบเสื้อ -->
+        <div class="field">
+          <div class="field-label">
+            <span>แบบเสื้อ</span>
+            <span class="field-hint">ราคาขึ้นกับยอดรวมทุกแบบ</span>
+          </div>
+          <div class="style-grid" id="styleGrid" role="radiogroup" aria-label="เลือกแบบเสื้อ"></div>
+        </div>
+
+        <!-- แขนสั้น/ยาว + เพิ่มกระเป๋า -->
+        <div class="split-row">
+          <div class="split-col">
+            <div class="field-label">
+              <span>ความยาวแขน</span>
+              <span class="field-hint" id="sleeveHint">แขนยาว/สโลป +20 บาท/ตัว</span>
+            </div>
+            <div class="seg-row" id="sleeveRow" role="radiogroup" aria-label="เลือกความยาวแขน">
+              <button type="button" class="seg-btn on" data-sleeve="short" aria-checked="true"><span id="shortSleeveText">แขนสั้น/สโลป</span></button>
+              <button type="button" class="seg-btn" data-sleeve="long" aria-checked="false"><span id="longSleeveText">แขนยาว/สโลป</span> <small id="longSleeveBadge">+20 บ.</small></button>
+            </div>
+            <div class="sleeve-locked" id="sleeveLocked" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span><b>ทรงมุสลีมะห์แขนยาว</b> — ไม่มีแขนสั้น/สโลป (ไม่บวกเพิ่ม)</span>
+            </div>
+            <p class="field-note">หมายเหตุ: มุสลีมะห์และคอจีนไม่มีแขนสโลป</p>
+          </div>
+
+          <div class="split-col with-divider">
+            <div class="field-label">
+              <span>เพิ่ม</span>
+            </div>
+            <label class="addon-toggle" id="pocketWrap">
+              <span class="addon-left">
+                <input type="checkbox" id="pocketCheck">
+                <span class="addon-title">เพิ่มกระเป๋า</span>
+              </span>
+              <span class="addon-badge" id="pocketBadge">+10/ตัว</span>
+            </label>
+            <p class="field-note" id="pocketDesc">บวกเพิ่มตัวละ 10 บาท (คำนวณรวมในยอดทันที)</p>
+          </div>
+        </div>
+
+        <!-- จำนวน -->
+        <div class="field">
+          <div class="field-label">
+            <span>จำนวน (ตัว)</span>
+          </div>
+          <div class="qty-row">
+            <div class="stepper">
+              <button type="button" id="qtyMinus" aria-label="ลดจำนวน">−</button>
+              <input type="number" id="qtyInput" min="1" max="9999" value="1" placeholder="1" inputmode="numeric" aria-label="จำนวนเสื้อ">
+              <button type="button" id="qtyPlus" aria-label="เพิ่มจำนวน">+</button>
+            </div>
+            <button type="button" class="btn-qty-clear" id="qtyClear" aria-label="ลบตัวเลขจำนวนตัว" title="ลบตัวเลขเพื่อกรอกใหม่">✕ ลบเลข</button>
+            <div class="quick-qty" aria-label="เพิ่มจำนวนด่วน">
+              <button type="button" data-add="5">+5</button>
+              <button type="button" data-add="10">+10</button>
+              <button type="button" data-add="20">+20</button>
+              <button type="button" data-add="30">+30</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-actions">
+          <button type="button" class="btn btn-add" id="addBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>เพิ่มลงรายการ</span>
+          </button>
+          <button type="button" class="btn o" id="sampleBtn">ลองใส่ตัวอย่าง (33 ตัว)</button>
+        </div>
+      </section>
+
+      <!-- รายการเสื้อที่เลือกไว้ -->
+      <section class="card" aria-label="รายการเสื้อที่เลือก">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">2. รายการเสื้อที่เลือก <span id="listCountBadge" style="font-weight:400;color:var(--mu);font-size:14px"></span></h2>
+            <p class="card-sub">ปรับจำนวนหรือลบรายการได้ทันที ราคารวมจะคำนวณใหม่ให้อัตโนมัติ</p>
+          </div>
+          <button type="button" class="btn o sm" id="clearBtn" hidden>ล้างทั้งหมด</button>
+        </div>
+        <div id="itemsContainer"></div>
+      </section>
+    </div>
+
+    <!-- ========== ฝั่งขวา: สรุปราคา & ส่งออก ========== -->
+    <aside class="card summary-sticky" aria-label="สรุปราคาประมาณการ">
+      <div class="card-head" style="margin-bottom:12px">
+        <h2 class="card-title">สรุปราคาประมาณการ</h2>
+      </div>
+
+      <div class="tier-bar">
+        <div class="stat-box">
+          <span class="k">จำนวนเสื้อรวม</span>
+          <span class="v" id="sumTotalQty">0 ตัว</span>
+        </div>
+        <div class="stat-box accent">
+          <span class="k">เรทราคาที่ใช้คำนวณ</span>
+          <span class="v" id="sumTier">—</span>
+        </div>
+      </div>
+
+      <div class="alert-warn" id="belowMinAlert" hidden role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>สั่งไม่ถึง 10 ตัว อาจมีค่าออกแบบหรือราคาเพิ่มเติม กรุณาสอบถามร้าน (ระบบคำนวณเบื้องต้นด้วยเรท 10 ตัว)</span>
+      </div>
+
+      <div class="sum-lines" id="sumLines">
+        <div class="sum-empty">ยังไม่มีรายการเสื้อ — เลือกแบบเสื้อด้านซ้ายเพื่อเริ่มคำนวณ</div>
+      </div>
+
+      <div class="total-box">
+        <span class="t-label">ยอดรวมประมาณการ</span>
+        <span><span class="t-val" id="sumGrandTotal">0</span><span class="t-unit">บาท</span></span>
+      </div>
+
+      <div class="sum-note">
+        <span class="pocket-note" id="pocketNote" hidden></span>
+        <span>• ออกแบบฟรี เมื่อสั่ง 10 ตัวขึ้นไป<br>• มุสลีมะห์และคอจีนไม่มีแขนสโลป<br>• ราคาประเมินเบื้องต้น อาจปรับตามรายละเอียดงานจริง</span>
+      </div>
+
+      <div class="export-actions">
+        <button type="button" class="btn" id="jpegBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>บันทึกภาพ (.jpg)</span>
+        </button>
+        <button type="button" class="btn o" id="copyBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copyBtnText">คัดลอกสรุป</span>
+        </button>
+      </div>
+
+      <div class="contact-box">
+        <p class="contact-title">ส่งภาพใบประเมินราคา หรือทักสอบถามร้านได้เลย</p>
+        <div class="contact-btns">
+          <a class="btn btn-line" id="lineLink" target="_blank" rel="noopener" href="https://line.me/ti/p/~ideasport2018">
+            <svg viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M375 260.8L375 342.1C375 344.2 373.4 345.8 371.3 345.8L358.3 345.8C357 345.8 355.9 345.1 355.3 344.3L318 294L318 342.2C318 344.3 316.4 345.9 314.3 345.9L301.3 345.9C299.2 345.9 297.6 344.3 297.6 342.2L297.6 260.9C297.6 258.8 299.2 257.2 301.3 257.2L314.2 257.2C315.3 257.2 316.6 257.8 317.2 258.8L354.5 309.1L354.5 260.9C354.5 258.8 356.1 257.2 358.2 257.2L371.2 257.2C373.3 257.1 375 258.8 375 260.7L375 260.8zM281.3 257.1L268.3 257.1C266.2 257.1 264.6 258.7 264.6 260.8L264.6 342.1C264.6 344.2 266.2 345.8 268.3 345.8L281.3 345.8C283.4 345.8 285 344.2 285 342.1L285 260.8C285 258.9 283.4 257.1 281.3 257.1zM249.9 325.2L214.3 325.2L214.3 260.8C214.3 258.7 212.7 257.1 210.6 257.1L197.6 257.1C195.5 257.1 193.9 258.7 193.9 260.8L193.9 342.1C193.9 343.1 194.2 343.9 194.9 344.6C195.6 345.2 196.4 345.6 197.4 345.6L249.6 345.6C251.7 345.6 253.3 344 253.3 341.9L253.3 328.9C253.3 327 251.7 325.2 249.8 325.2L249.9 325.2zM443.6 257.1L391.3 257.1C389.4 257.1 387.6 258.7 387.6 260.8L387.6 342.1C387.6 344 389.2 345.8 391.3 345.8L443.5 345.8C445.6 345.8 447.2 344.2 447.2 342.1L447.2 329C447.2 326.9 445.6 325.3 443.5 325.3L408 325.3L408 311.7L443.5 311.7C445.6 311.7 447.2 310.1 447.2 308L447.2 294.9C447.2 292.8 445.6 291.2 443.5 291.2L408 291.2L408 277.5L443.5 277.5C445.6 277.5 447.2 275.9 447.2 273.8L447.2 260.8C447.1 258.9 445.5 257.1 443.5 257.1L443.6 257.1zM576 157.4L576 483.4C575.9 534.6 533.9 576.1 482.6 576L156.6 576C105.4 575.9 63.9 533.8 64 482.6L64 156.6C64.1 105.4 106.2 63.9 157.4 64L483.4 64C534.6 64.1 576.1 106.1 576 157.4zM505.6 297.5C505.6 214.1 421.9 146.2 319.2 146.2C216.5 146.2 132.8 214.1 132.8 297.5C132.8 372.2 199.1 434.9 288.7 446.8C310.5 451.5 308 459.5 303.1 488.9C302.3 493.6 299.3 507.3 319.2 499C339.1 490.7 426.5 435.8 465.7 390.8C492.7 361.1 505.6 331 505.6 297.7L505.6 297.5z"/></svg>
+            <span>ติดต่อทาง LINE</span>
+          </a>
+          <a class="btn btn-fb" id="fbLink" target="_blank" rel="noopener" href="https://www.facebook.com/IDEASPORT2018">
+            <svg viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 440 146.7 540.8 258.2 568.5L258.2 398.2L205.4 398.2L205.4 320L258.2 320L258.2 286.3C258.2 199.2 297.6 158.8 383.2 158.8C399.4 158.8 427.4 162 438.9 165.2L438.9 236C432.9 235.4 422.4 235 409.3 235C367.3 235 351.1 250.9 351.1 292.2L351.1 320L434.7 320L420.3 398.2L351 398.2L351 574.1C477.8 558.8 576 450.9 576 320z"/></svg>
+            <span>เพจ Facebook</span>
+          </a>
+        </div>
+        <div class="contact-tel">โทร <a id="telLink" href="tel:0954382679">095 438 2679</a> · LINE ID: <span id="lineIdLabel">ideasport2018</span></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="w">© IDEA SPORT pattani · ระบบคำนวณราคาเบื้องต้น (ปรับจูนสูตรและราคาได้ที่ไฟล์ <code>pricing-engine.js</code>)</div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button type="button" id="toastPreviewBtn" hidden>ดูภาพ</button>
+</div>
+
+<!-- Preview Modal สำหรับภาพ JPEG -->
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="ตัวอย่างภาพใบประเมินราคา">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>ตัวอย่างภาพใบประเมินราคา (.jpg)</h3>
+      <button type="button" class="modal-close" id="previewClose" aria-label="ปิดหน้าต่าง">×</button>
+    </div>
+    <div class="modal-body">
+      <img id="previewImg" alt="ใบประเมินราคาเบื้องต้น IDEA SPORT pattani">
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn o sm" id="previewCloseBtn">ปิด</button>
+      <a class="btn sm" id="previewDownloadBtn" download="ideasport-quote.jpg" href="#">ดาวน์โหลดอีกครั้ง</a>
+    </div>
+  </div>
+</div>
+
+<script src="pricing-engine.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var P = window.IdeaSportPricing;
+  var CFG = P.PRICING_CONFIG;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* --- ธีมสว่าง/มืด (ใช้ key เดียวกับเว็บหลัก) --- */
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    $("theme").setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  }
+  var savedTheme = "light";
+  try { savedTheme = localStorage.getItem("theme") || "light"; } catch (e) {}
+  setTheme(savedTheme);
+  $("theme").onclick = function () {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  };
+
+  /* --- ซิงก์ลิงก์ติดต่อจาก CONFIG --- */
+  $("lineLink").href = CFG.LINE_URL;
+  $("fbLink").href = CFG.FB_PAGE;
+  $("telLink").href = "tel:" + CFG.PHONE.replace(/\s+/g, "");
+  $("telLink").textContent = CFG.PHONE;
+  $("lineIdLabel").textContent = CFG.LINE_ID;
+  $("sleeveHint").textContent = "แขนยาว +" + CFG.LONG_SLEEVE_EXTRA + " บาท/ตัว";
+  $("longSleeveBadge").textContent = "+" + CFG.LONG_SLEEVE_EXTRA + " บ.";
+
+  if (P.hasNumericPocketPrice(CFG)) {
+    $("pocketDesc").textContent = "บวกเพิ่มตัวละ " + P.formatNumber(CFG.POCKET_EXTRA) + " บาท (คำนวณรวมในยอดทันที)";
+    $("pocketBadge").textContent = "+" + P.formatNumber(CFG.POCKET_EXTRA) + "/ตัว";
+  } else {
+    $("pocketDesc").textContent = "มีค่าใช้จ่ายเพิ่มเติม (รอยืนยันราคาจากร้าน)";
+    $("pocketBadge").textContent = "รอยืนยันราคา";
+  }
+
+  /* --- State --- */
+  var state = {
+    selectedStyleId: CFG.STYLES[0].id,
+    sleeve: "short",
+    hasPocket: false,
+    items: []
+  };
+  var lastQuote = P.calculateQuote([], CFG);
+  var lastJpegDataUrl = "";
+  var lastJpegFilename = "ideasport-quote.jpg";
+  var toastTimer = null;
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg, showPreview) {
+    $("toastMsg").textContent = msg;
+    $("toastPreviewBtn").hidden = !showPreview;
+    $("toast").classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      $("toast").classList.remove("on");
+    }, showPreview ? 5000 : 2600);
+  }
+
+  /* --- Render Style Selector --- */
+  function renderStyleGrid() {
+    $("styleGrid").innerHTML = CFG.STYLES.map(function (st) {
+      var minPrice = st.prices[st.prices.length - 1];
+      var isOn = st.id === state.selectedStyleId;
+      return (
+        '<button type="button" class="style-opt' + (isOn ? " on" : "") + '" ' +
+        'data-style="' + esc(st.id) + '" role="radio" aria-checked="' + (isOn ? "true" : "false") + '">' +
+        '<span class="st-name">' + esc(st.name) + "</span>" +
+        '<span class="st-price">เริ่มต้น ' + P.formatNumber(minPrice) + " บ.</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    var styleObj = P.getStyleById(state.selectedStyleId, CFG);
+    var hasOption = styleObj && styleObj.hasSleeveOption;
+    var hasSlope = styleObj && styleObj.hasSlopeOption;
+    $("sleeveRow").hidden = !hasOption;
+    $("sleeveLocked").hidden = hasOption;
+    $("sleeveHint").hidden = !hasOption;
+
+    if (hasOption) {
+      $("shortSleeveText").textContent = hasSlope ? "แขนสั้น/สโลป" : "แขนสั้น";
+      $("longSleeveText").textContent = hasSlope ? "แขนยาว/สโลป" : "แขนยาว";
+      $("sleeveHint").textContent = (hasSlope ? "แขนยาว/สโลป +" : "แขนยาว +") + CFG.LONG_SLEEVE_EXTRA + " บาท/ตัว";
+    }
+
+    if (!hasOption) {
+      state.sleeve = "fixed";
+    } else if (state.sleeve === "fixed") {
+      state.sleeve = "short";
+    }
+    syncSleeveButtons();
+  }
+
+  function syncSleeveButtons() {
+    var btns = $("sleeveRow").querySelectorAll(".seg-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var isOn = btns[i].dataset.sleeve === state.sleeve;
+      btns[i].classList.toggle("on", isOn);
+      btns[i].setAttribute("aria-checked", isOn ? "true" : "false");
+    }
+  }
+
+  $("styleGrid").addEventListener("click", function (e) {
+    var btn = e.target.closest(".style-opt");
+    if (!btn) return;
+    state.selectedStyleId = btn.dataset.style;
+    renderStyleGrid();
+  });
+
+  $("sleeveRow").addEventListener("click", function (e) {
+    var btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.sleeve = btn.dataset.sleeve;
+    syncSleeveButtons();
+  });
+
+  $("pocketCheck").addEventListener("change", function () {
+    state.hasPocket = $("pocketCheck").checked;
+    $("pocketWrap").classList.toggle("on", state.hasPocket);
+  });
+
+  /* --- Quantity Controls --- */
+  function readQtyInput() {
+    var v = parseInt($("qtyInput").value, 10);
+    return isFinite(v) && v > 0 ? Math.min(9999, v) : 1;
+  }
+
+  $("qtyMinus").onclick = function () {
+    $("qtyInput").value = Math.max(1, readQtyInput() - 1);
+  };
+  $("qtyPlus").onclick = function () {
+    $("qtyInput").value = Math.min(9999, readQtyInput() + 1);
+  };
+  $("qtyClear").onclick = function () {
+    $("qtyInput").value = "";
+    $("qtyInput").focus();
+  };
+  document.querySelectorAll(".quick-qty button").forEach(function (btn) {
+    btn.onclick = function () {
+      var delta = parseInt(btn.dataset.add, 10) || 0;
+      var raw = $("qtyInput").value.trim();
+      var cur = raw === "" ? 0 : (parseInt(raw, 10) || 0);
+      $("qtyInput").value = Math.min(9999, (cur <= 1 ? delta : cur + delta));
+    };
+  });
+
+  /* --- Add / Sample / Clear --- */
+  $("addBtn").onclick = function () {
+    var qty = readQtyInput();
+    state.items = P.addOrMergeItem(state.items, {
+      styleId: state.selectedStyleId,
+      sleeve: state.sleeve,
+      hasPocket: state.hasPocket,
+      qty: qty
+    }, CFG);
+    $("qtyInput").value = 1;
+    renderAll();
+    showToast("เพิ่มรายการแล้ว ✓");
+  };
+
+  $("sampleBtn").onclick = function () {
+    state.items = CFG.SAMPLE_ITEMS.map(function (it) {
+      return { styleId: it.styleId, sleeve: it.sleeve, hasPocket: it.hasPocket, qty: it.qty };
+    });
+    renderAll();
+    showToast("โหลดตัวอย่าง 33 ตัวเรียบร้อย ✓");
+  };
+
+  $("clearBtn").onclick = function () {
+    state.items = [];
+    renderAll();
+  };
+
+  /* --- Render Items List & Summary --- */
+  function renderAll() {
+    lastQuote = P.calculateQuote(state.items, CFG);
+    var q = lastQuote;
+    var hasItems = q.lines.length > 0;
+
+    $("clearBtn").hidden = !hasItems;
+    $("listCountBadge").textContent = hasItems ? "(" + q.lines.length + " รายการ)" : "";
+
+    /* รายการฝั่งซ้าย */
+    if (!hasItems) {
+      $("itemsContainer").innerHTML =
+        '<div class="empty-box">' +
+        "<p>ยังไม่มีรายการเสื้อที่เลือก<br>เลือกแบบเสื้อด้านบนแล้วกด <b>เพิ่มลงรายการ</b></p>" +
+        '<button type="button" class="btn o sm" id="emptySampleBtn">ลองใส่ตัวอย่าง 33 ตัว</button>' +
+        "</div>";
+      var esBtn = $("emptySampleBtn");
+      if (esBtn) esBtn.onclick = $("sampleBtn").onclick;
+    } else {
+      $("itemsContainer").innerHTML =
+        '<div class="item-list">' +
+        q.lines.map(function (line, idx) {
+          var tags = [];
+          if (line.hasSleeveOption) {
+            tags.push(
+              line.sleeve === "long"
+                ? '<span class="tag hi">' + esc(line.sleeveLabel) + " +" + CFG.LONG_SLEEVE_EXTRA + " บ.</span>"
+                : '<span class="tag">' + esc(line.sleeveLabel) + "</span>"
+            );
+          } else {
+            tags.push('<span class="tag">ทรงมุสลีมะห์ (แขนยาว)</span>');
+          }
+          if (line.hasPocket) {
+            tags.push(
+              line.pocketUnpriced
+                ? '<span class="tag warn">เพิ่มกระเป๋า (รอยืนยันราคา)</span>'
+                : '<span class="tag hi">เพิ่มกระเป๋า +' + P.formatNumber(line.pocketExtra) + " บ.</span>"
+            );
+          }
+
+          var breakdownParts = [P.formatNumber(line.basePrice)];
+          if (line.sleeveExtra > 0) breakdownParts.push("+" + P.formatNumber(line.sleeveExtra));
+          if (line.pocketExtra > 0) breakdownParts.push("+" + P.formatNumber(line.pocketExtra));
+          var unitText = breakdownParts.length > 1
+            ? breakdownParts.join(" ") + " = " + P.formatNumber(line.unitPrice) + " บ./ตัว (เรท " + q.tier + " ตัว)"
+            : P.formatNumber(line.unitPrice) + " บ./ตัว (เรท " + q.tier + " ตัว)";
+
+          return (
+            '<div class="item-row" data-idx="' + idx + '">' +
+              '<div class="item-info">' +
+                '<div class="item-name">' + esc(line.styleName) + "</div>" +
+                '<div class="item-tags">' + tags.join("") + "</div>" +
+                '<div class="item-unit">' + esc(unitText) + "</div>" +
+              "</div>" +
+              '<div class="item-controls">' +
+                '<div class="mini-stepper">' +
+                  '<button type="button" data-act="dec" aria-label="ลดจำนวน">−</button>' +
+                  '<input type="number" min="1" max="9999" value="' + line.qty + '" data-act="input" inputmode="numeric" aria-label="จำนวน ' + esc(line.styleName) + '">' +
+                  '<button type="button" data-act="inc" aria-label="เพิ่มจำนวน">+</button>' +
+                "</div>" +
+                '<div class="item-sub">' + P.formatNumber(line.lineTotal) + " บ.</div>" +
+                '<button type="button" class="btn-del" data-act="del" aria-label="ลบรายการ">×</button>' +
+              "</div>" +
+            "</div>"
+          );
+        }).join("") +
+        "</div>";
+    }
+
+    /* กล่องสรุปฝั่งขวา */
+    $("sumTotalQty").textContent = P.formatNumber(q.totalQty) + " ตัว";
+    $("sumTier").textContent = hasItems ? "เรท " + q.tier + " ตัว" : "—";
+    $("belowMinAlert").hidden = !q.belowMin;
+    $("sumGrandTotal").textContent = P.formatNumber(q.grandTotal);
+
+    if (!hasItems) {
+      $("sumLines").innerHTML = '<div class="sum-empty">ยังไม่มีรายการเสื้อ — เลือกแบบเสื้อด้านซ้ายเพื่อเริ่มคำนวณ</div>';
+    } else {
+      $("sumLines").innerHTML = q.lines.map(function (line) {
+        var extraTag = line.pocketUnpriced ? " · กระเป๋ารอยืนยันราคา" : "";
+        return (
+          '<div class="sum-line">' +
+            '<span class="sl-name">' +
+              esc(line.label) +
+              '<span class="sl-meta">' + P.formatNumber(line.qty) + " ตัว × " + P.formatNumber(line.unitPrice) + " บ." + esc(extraTag) + "</span>" +
+            "</span>" +
+            '<span class="sl-val">' + P.formatNumber(line.lineTotal) + " บ.</span>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    if (q.hasUnpricedPocket) {
+      $("pocketNote").hidden = false;
+      $("pocketNote").textContent =
+        "* ยอดรวมยังไม่รวมค่าเพิ่มกระเป๋า (" + P.formatNumber(q.totalPocketQty) + " ตัว) กรุณาสอบถามราคากับทางร้าน";
+    } else {
+      $("pocketNote").hidden = true;
+    }
+
+    $("jpegBtn").disabled = !hasItems;
+    $("copyBtn").disabled = !hasItems;
+  }
+
+  /* Inline +/- / edit / delete */
+  $("itemsContainer").addEventListener("click", function (e) {
+    var row = e.target.closest(".item-row");
+    if (!row) return;
+    var idx = parseInt(row.dataset.idx, 10);
+    var act = e.target.dataset.act;
+    if (!act || isNaN(idx) || !state.items[idx]) return;
+
+    if (act === "dec") {
+      if (state.items[idx].qty > 1) {
+        state.items[idx].qty -= 1;
+      } else {
+        state.items.splice(idx, 1);
+      }
+      renderAll();
+    } else if (act === "inc") {
+      state.items[idx].qty = Math.min(9999, state.items[idx].qty + 1);
+      renderAll();
+    } else if (act === "del") {
+      state.items.splice(idx, 1);
+      renderAll();
+    }
+  });
+
+  $("itemsContainer").addEventListener("change", function (e) {
+    if (e.target.dataset.act !== "input") return;
+    var row = e.target.closest(".item-row");
+    if (!row) return;
+    var idx = parseInt(row.dataset.idx, 10);
+    var v = parseInt(e.target.value, 10);
+    if (!isFinite(v) || v < 1) {
+      e.target.value = state.items[idx].qty;
+      return;
+    }
+    state.items[idx].qty = Math.min(9999, v);
+    renderAll();
+  });
+
+  /* --- คัดลอกข้อความสรุป --- */
+  function copyTextFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $("copyBtn").onclick = function () {
+    var text = P.formatSummaryText(lastQuote, CFG);
+    if (!text) return;
+    function onDone() {
+      $("copyBtnText").textContent = "คัดลอกแล้ว ✓";
+      showToast("คัดลอกสรุปรายการเรียบร้อย นำไปวางในแชทได้เลย");
+      setTimeout(function () { $("copyBtnText").textContent = "คัดลอกสรุป"; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone, function () {
+        if (copyTextFallback(text)) onDone();
+      });
+    } else if (copyTextFallback(text)) {
+      onDone();
+    }
+  };
+
+  /* =====================================================================
+     6) สร้างภาพใบประเมินราคา JPEG ด้วย Canvas 2D (ทำงานได้ 100% แม้เปิดแบบ file://)
+     ===================================================================== */
+  function formatThaiDate(date) {
+    var months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+    return date.getDate() + " " + months[date.getMonth()] + " " + (date.getFullYear() + 543);
+  }
+
+  function formatDateSlug(date) {
+    var y = date.getFullYear();
+    var m = String(date.getMonth() + 1).padStart(2, "0");
+    var d = String(date.getDate()).padStart(2, "0");
+    return "" + y + m + d;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    var radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var chars = Array.from(String(text || ""));
+    var lines = [];
+    var current = "";
+    for (var i = 0; i < chars.length; i++) {
+      var test = current + chars[i];
+      if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+        lines.push(current);
+        current = chars[i];
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines.length ? lines : [""];
+  }
+
+  function drawBrandMark(ctx, cx, cy, size) {
+    /* ตราสัญลักษณ์เรขาคณิตโทนสีแบรนด์ IDEA SPORT (เวกเตอร์ล้วน ไม่ติด CORS) */
+    ctx.save();
+    ctx.translate(cx, cy);
+    drawRoundedRect(ctx, -size / 2, -size / 2, size, size, size * 0.24);
+    ctx.fillStyle = "#90AD2E";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(-size * 0.28, -size * 0.22);
+    ctx.lineTo(0, size * 0.28);
+    ctx.lineTo(size * 0.28, -size * 0.22);
+    ctx.lineTo(size * 0.13, -size * 0.22);
+    ctx.lineTo(0, size * 0.04);
+    ctx.lineTo(-size * 0.13, -size * 0.22);
+    ctx.closePath();
+    ctx.fillStyle = "#123F1B";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0, -size * 0.22, size * 0.09, 0, Math.PI * 2);
+    ctx.fillStyle = "#E8EDD6";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderQuoteJpeg(quote) {
+    var now = new Date();
+    var W = 1080;
+    var PAD = 56;
+    var CONTENT_W = W - PAD * 2;
+    var FONT_MAIN = 'Prompt, "Noto Sans Thai", system-ui, sans-serif';
+
+    /* คำนวณความสูงของแต่ละแถวก่อนวาดจริง */
+    var probeCanvas = document.createElement("canvas");
+    var pctx = probeCanvas.getContext("2d");
+    pctx.font = "600 26px " + FONT_MAIN;
+
+    var preparedRows = quote.lines.map(function (line, idx) {
+      var titleLines = wrapCanvasText(pctx, (idx + 1) + ". " + line.label, 520);
+      var subText = line.pocketUnpriced ? "หมายเหตุ: เพิ่มกระเป๋า (รอยืนยันราคาจากร้าน)" : "";
+      var rowH = 34 + titleLines.length * 34 + (subText ? 28 : 0);
+      return { line: line, titleLines: titleLines, subText: subText, rowH: Math.max(82, rowH) };
+    });
+
+    var headerH = 210;
+    var metaH = 110;
+    var warnH = quote.belowMin ? 94 : 0;
+    var tableHeaderH = 58;
+    var tableBodyH = preparedRows.reduce(function (acc, r) { return acc + r.rowH; }, 0);
+    var totalBoxH = 124;
+    var notesH = (quote.hasUnpricedPocket ? 78 : 0) + 118;
+    var footerH = 148;
+    var totalH = headerH + 34 + metaH + (warnH ? warnH + 20 : 0) + 26 + tableHeaderH + tableBodyH + 30 + totalBoxH + 24 + notesH + 28 + footerH;
+
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = totalH;
+    var ctx = canvas.getContext("2d");
+
+    /* พื้นหลังทั้งหมด */
+    ctx.fillStyle = "#E8EDD6";
+    ctx.fillRect(0, 0, W, totalH);
+
+    /* 1) ส่วนหัวแบรนด์สีเขียวเข้ม */
+    ctx.fillStyle = "#123F1B";
+    ctx.fillRect(0, 0, W, headerH);
+
+    /* แถบตกแต่งมุมขวา */
+    ctx.fillStyle = "rgba(189,211,167,0.09)";
+    ctx.beginPath();
+    ctx.arc(W - 60, 40, 180, 0, Math.PI * 2);
+    ctx.fill();
+
+    drawBrandMark(ctx, PAD + 44, 102, 86);
+
+    ctx.fillStyle = "#E8EDD6";
+    ctx.font = '700 40px "Zen Antique", ' + FONT_MAIN;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(CFG.SHOP_NAME, PAD + 108, 96);
+
+    ctx.fillStyle = "#BDD3A7";
+    ctx.font = "500 24px " + FONT_MAIN;
+    ctx.fillText("ใบประเมินราคาเบื้องต้น · เสื้อพิมพ์ลาย Sublimation", PAD + 108, 138);
+
+    ctx.fillStyle = "#90AD2E";
+    ctx.font = "500 22px " + FONT_MAIN;
+    ctx.textAlign = "right";
+    ctx.fillText("วันที่ " + formatThaiDate(now), W - PAD, 96);
+    ctx.fillStyle = "#cfd9bd";
+    ctx.font = "400 20px " + FONT_MAIN;
+    ctx.fillText("ออกแบบฟรีเมื่อสั่ง 10 ตัวขึ้นไป", W - PAD, 134);
+
+    /* แถบเส้นสี Matcha ใต้ Header */
+    ctx.fillStyle = "#90AD2E";
+    ctx.fillRect(0, headerH - 6, W, 6);
+
+    var y = headerH + 34;
+
+    /* 2) กล่องสรุปจำนวนรวม & เรทราคา */
+    var halfW = (CONTENT_W - 20) / 2;
+
+    drawRoundedRect(ctx, PAD, y, halfW, metaH, 20);
+    ctx.fillStyle = "#F6F8EC";
+    ctx.fill();
+    ctx.strokeStyle = "#cbd6b0";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#4f6552";
+    ctx.font = "500 21px " + FONT_MAIN;
+    ctx.fillText("จำนวนเสื้อรวมทั้งออเดอร์", PAD + 26, y + 40);
+    ctx.fillStyle = "#123F1B";
+    ctx.font = "700 36px " + FONT_MAIN;
+    ctx.fillText(P.formatNumber(quote.totalQty) + " ตัว", PAD + 26, y + 86);
+
+    var rightBoxX = PAD + halfW + 20;
+    drawRoundedRect(ctx, rightBoxX, y, halfW, metaH, 20);
+    ctx.fillStyle = "#F6F8EC";
+    ctx.fill();
+    ctx.strokeStyle = "#90AD2E";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#4f6552";
+    ctx.font = "500 21px " + FONT_MAIN;
+    ctx.fillText("เรทราคาที่ใช้คำนวณ", rightBoxX + 26, y + 40);
+    ctx.fillStyle = "#3f5a12";
+    ctx.font = "700 36px " + FONT_MAIN;
+    ctx.fillText("เรท " + quote.tier + " ตัว", rightBoxX + 26, y + 86);
+
+    y += metaH;
+
+    /* 3) แถบเตือนหากสั่งน้อยกว่า 10 ตัว */
+    if (quote.belowMin) {
+      y += 20;
+      drawRoundedRect(ctx, PAD, y, CONTENT_W, warnH, 18);
+      ctx.fillStyle = "#FFF6DB";
+      ctx.fill();
+      ctx.strokeStyle = "#E5B94C";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#6E4B00";
+      ctx.font = "600 22px " + FONT_MAIN;
+      ctx.fillText("หมายเหตุ: สั่งไม่ถึง 10 ตัว อาจมีค่าออกแบบหรือราคาเพิ่มเติม กรุณาสอบถามร้าน", PAD + 24, y + 40);
+      ctx.font = "400 20px " + FONT_MAIN;
+      ctx.fillText("(ระบบคำนวณยอดเบื้องต้นโดยอ้างอิงจากเรทราคา 10 ตัว)", PAD + 24, y + 72);
+      y += warnH;
+    }
+
+    y += 26;
+
+    /* 4) ตารางรายการเสื้อ */
+    var tableTotalH = tableHeaderH + tableBodyH;
+    drawRoundedRect(ctx, PAD, y, CONTENT_W, tableTotalH, 20);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.strokeStyle = "#cbd6b0";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    /* หัวตาราง */
+    ctx.save();
+    drawRoundedRect(ctx, PAD, y, CONTENT_W, tableTotalH, 20);
+    ctx.clip();
+    ctx.fillStyle = "#123F1B";
+    ctx.fillRect(PAD, y, CONTENT_W, tableHeaderH);
+    ctx.restore();
+
+    var colItemX = PAD + 24;
+    var colQtyX = PAD + 625;
+    var colUnitX = PAD + 780;
+    var colSubX = W - PAD - 24;
+
+    ctx.fillStyle = "#E8EDD6";
+    ctx.font = "600 22px " + FONT_MAIN;
+    ctx.textAlign = "left";
+    ctx.fillText("รายการเสื้อ", colItemX, y + 37);
+    ctx.textAlign = "center";
+    ctx.fillText("จำนวน", colQtyX, y + 37);
+    ctx.textAlign = "right";
+    ctx.fillText("ราคา/ตัว", colUnitX, y + 37);
+    ctx.fillText("รวม (บาท)", colSubX, y + 37);
+
+    var rowY = y + tableHeaderH;
+    preparedRows.forEach(function (item, idx) {
+      if (idx % 2 === 1) {
+        ctx.fillStyle = "#F8FAF2";
+        ctx.fillRect(PAD + 1, rowY, CONTENT_W - 2, item.rowH);
+      }
+      if (idx > 0) {
+        ctx.strokeStyle = "#e3ead0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(PAD + 16, rowY);
+        ctx.lineTo(W - PAD - 16, rowY);
+        ctx.stroke();
+      }
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#123F1B";
+      ctx.font = "600 25px " + FONT_MAIN;
+      item.titleLines.forEach(function (txt, li) {
+        ctx.fillText(txt, colItemX, rowY + 42 + li * 34);
+      });
+
+      if (item.subText) {
+        ctx.fillStyle = "#8a5a00";
+        ctx.font = "500 19px " + FONT_MAIN;
+        ctx.fillText(item.subText, colItemX + 24, rowY + 42 + item.titleLines.length * 34);
+      }
+
+      var midY = rowY + Math.min(48, item.rowH / 2 + 8);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#123F1B";
+      ctx.font = "600 25px " + FONT_MAIN;
+      ctx.fillText(P.formatNumber(item.line.qty) + " ตัว", colQtyX, midY);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#4f6552";
+      ctx.font = "500 24px " + FONT_MAIN;
+      ctx.fillText(P.formatNumber(item.line.unitPrice), colUnitX, midY);
+
+      ctx.fillStyle = "#123F1B";
+      ctx.font = "700 26px " + FONT_MAIN;
+      ctx.fillText(P.formatNumber(item.line.lineTotal), colSubX, midY);
+
+      rowY += item.rowH;
+    });
+
+    y += tableTotalH + 30;
+
+    /* 5) กล่องยอดรวมทั้งหมด */
+    drawRoundedRect(ctx, PAD, y, CONTENT_W, totalBoxH, 22);
+    ctx.fillStyle = "#123F1B";
+    ctx.fill();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#BDD3A7";
+    ctx.font = "500 24px " + FONT_MAIN;
+    ctx.fillText("ยอดรวมประมาณการทั้งหมด", PAD + 32, y + 52);
+    ctx.fillStyle = "#90AD2E";
+    ctx.font = "500 20px " + FONT_MAIN;
+    ctx.fillText("คำนวณจากยอดรวม " + P.formatNumber(quote.totalQty) + " ตัว (เรท " + quote.tier + " ตัว)", PAD + 32, y + 88);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#E8EDD6";
+    ctx.font = "700 48px " + FONT_MAIN;
+    ctx.fillText(P.formatNumber(quote.grandTotal) + " บาท", W - PAD - 32, y + 78);
+
+    y += totalBoxH + 24;
+
+    /* 6) หมายเหตุ */
+    if (quote.hasUnpricedPocket) {
+      drawRoundedRect(ctx, PAD, y, CONTENT_W, 64, 14);
+      ctx.fillStyle = "#FFF6DB";
+      ctx.fill();
+      ctx.strokeStyle = "#E5B94C";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#6E4B00";
+      ctx.font = "500 21px " + FONT_MAIN;
+      ctx.fillText("* ยอดรวมยังไม่รวมค่าเพิ่มกระเป๋า (" + P.formatNumber(quote.totalPocketQty) + " ตัว) กรุณาสอบถามราคาจากร้าน", PAD + 22, y + 40);
+      y += 78;
+    }
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#4f6552";
+    ctx.font = "400 21px " + FONT_MAIN;
+    ctx.fillText("* ราคาประเมินเบื้องต้น อาจปรับตามรายละเอียดงานจริง (เช่น ไซส์พิเศษ หรือเงื่อนไขเพิ่มเติม)", PAD + 4, y + 28);
+    ctx.fillText("* มุสลีมะห์และคอจีนไม่มีแขนสโลป · แขนยาว/สโลป +20 บ./ตัว (ยกเว้นทรงมุสลีมะห์)", PAD + 4, y + 60);
+    ctx.fillText("* พิมพ์ด้วยเครื่อง Epson สีสด ติดทนนาน · เพิ่มกระเป๋า +" + (P.hasNumericPocketPrice(CFG) ? P.formatNumber(CFG.POCKET_EXTRA) + " บ./ตัว" : "รอยืนยันราคา"), PAD + 4, y + 92);
+
+    /* 7) แถบข้อมูลติดต่อด้านล่าง */
+    var footY = totalH - footerH;
+    ctx.fillStyle = "#DDE5C8";
+    ctx.fillRect(0, footY, W, footerH);
+    ctx.fillStyle = "#cbd6b0";
+    ctx.fillRect(0, footY, W, 2);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#123F1B";
+    ctx.font = "700 24px " + FONT_MAIN;
+    ctx.fillText("ติดต่อสั่งทำ / ส่งภาพใบประเมินราคานี้ให้แอดมินได้เลย", W / 2, footY + 50);
+
+    ctx.fillStyle = "#2f5233";
+    ctx.font = "600 23px " + FONT_MAIN;
+    ctx.fillText(
+      "LINE ID: " + CFG.LINE_ID + "   ·   FB: " + CFG.FB_NAME + "   ·   โทร: " + CFG.PHONE,
+      W / 2,
+      footY + 96
+    );
+
+    return {
+      dataUrl: canvas.toDataURL("image/jpeg", 0.93),
+      filename: "ideasport-quote-" + formatDateSlug(now) + ".jpg"
+    };
+  }
+
+  function triggerDownload(dataUrl, filename) {
+    var a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  $("jpegBtn").onclick = function () {
+    if (!lastQuote.lines.length) return;
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function () {
+      var res = renderQuoteJpeg(lastQuote);
+      lastJpegDataUrl = res.dataUrl;
+      lastJpegFilename = res.filename;
+      triggerDownload(res.dataUrl, res.filename);
+      showToast("บันทึกภาพใบประเมินราคา (.jpg) แล้ว ✓", true);
+    });
+  };
+
+  /* Preview Modal */
+  function openPreview() {
+    if (!lastJpegDataUrl) return;
+    $("previewImg").src = lastJpegDataUrl;
+    $("previewDownloadBtn").href = lastJpegDataUrl;
+    $("previewDownloadBtn").download = lastJpegFilename;
+    $("previewModal").classList.add("on");
+  }
+  function closePreview() {
+    $("previewModal").classList.remove("on");
+  }
+  $("toastPreviewBtn").onclick = openPreview;
+  $("previewClose").onclick = closePreview;
+  $("previewCloseBtn").onclick = closePreview;
+  $("previewModal").onclick = function (e) {
+    if (e.target === $("previewModal")) closePreview();
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closePreview();
+  });
+
+  /* Expose helper สำหรับตรวจสอบ/ปรับจูน */
+  window.__calcApp = {
+    getState: function () { return state; },
+    getQuote: function () { return lastQuote; },
+    renderQuoteJpeg: renderQuoteJpeg
+  };
+
+  renderStyleGrid();
+  renderAll();
+})();
+</script>
+</body>
+</html>
