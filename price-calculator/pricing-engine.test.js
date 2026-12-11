@@ -170,4 +170,18 @@ test("formatSummaryText includes exact shop name, totals, slope note, and contac
   assert.ok(txt.indexOf("ideasport2018") > -1);
 });
 
+/* 10. จำกัดเพดานจำนวนสูงสุดต่อรายการ (MAX_QTY = 9999) */
+test("normalizeItem and addOrMergeItem clamp quantities to MAX_QTY", function () {
+  var norm = P.normalizeItem({ styleId: "crew", sleeve: "short", hasPocket: false, qty: 25000 }, CFG);
+  assert.strictEqual(norm.qty, CFG.MAX_QTY);
+
+  var list = [{ styleId: "crew", sleeve: "short", hasPocket: false, qty: 9000 }];
+  list = P.addOrMergeItem(list, { styleId: "crew", sleeve: "short", hasPocket: false, qty: 2000 }, CFG);
+  assert.strictEqual(list.length, 1);
+  assert.strictEqual(list[0].qty, CFG.MAX_QTY);
+
+  var q = P.calculateQuote([{ styleId: "crew", sleeve: "short", hasPocket: false, qty: 999999 }], CFG);
+  assert.strictEqual(q.totalQty, CFG.MAX_QTY);
+});
+
 console.log("\nAll " + passed + " tests passed!");
