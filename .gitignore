@@ -1,0 +1,24 @@
+# Secrets & Environment Variables
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Cloudflare Wrangler & Local Tooling
+.wrangler/
+node_modules/
+
+# Local Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS / Editor Files
+*.log
+.DS_Store
+Thumbs.db

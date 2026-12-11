@@ -14,8 +14,9 @@
     FB_NAME: "IDEA SPORT pattani",
     PHONE: "095 438 2679",
 
-    /* กฎขั้นต่ำและเรทจำนวน (นับจากจำนวนเสื้อรวมทุกแบบในออเดอร์เดียวกัน) */
+    /* กฎขั้นต่ำ เพดานสูงสุดต่อรายการ และเรทจำนวน (นับจากจำนวนเสื้อรวมทุกแบบในออเดอร์เดียวกัน) */
     MIN_QTY: 10,
+    MAX_QTY: 9999,
     TIERS: [10, 20, 30, 50, 100],
 
     /* ราคาบวกเพิ่มต่อตัว (บาท) */
@@ -84,8 +85,15 @@
     return { tier: tiers[idx], tierIndex: idx, belowMin: false };
   }
 
+  function getMaxQty(config) {
+    var cfg = config || PRICING_CONFIG;
+    return typeof cfg.MAX_QTY === "number" && isFinite(cfg.MAX_QTY) && cfg.MAX_QTY > 0
+      ? Math.floor(cfg.MAX_QTY)
+      : 9999;
+  }
+
   /**
-   * ปรับค่า item ให้ถูกต้อง (เช่น Muslimah ล็อก sleeve เป็น "fixed" เสมอ)
+   * ปรับค่า item ให้ถูกต้อง (เช่น Muslimah ล็อก sleeve เป็น "fixed" เสมอ และจำกัดเพดานจำนวนสูงสุด)
    */
   function normalizeItem(rawItem, config) {
     var cfg = config || PRICING_CONFIG;
@@ -94,6 +102,7 @@
     if (!style) return null;
     var qty = Math.floor(Number(rawItem.qty) || 0);
     if (qty <= 0) return null;
+    qty = Math.min(getMaxQty(cfg), qty);
 
     var sleeve = style.hasSleeveOption
       ? (rawItem.sleeve === "long" ? "long" : "short")
@@ -112,13 +121,14 @@
    */
   function addOrMergeItem(list, newItem, config) {
     var cfg = config || PRICING_CONFIG;
+    var maxQty = getMaxQty(cfg);
     var norm = normalizeItem(newItem, cfg);
     var next = (list || []).map(function (it) {
       return {
         styleId: it.styleId,
         sleeve: it.sleeve,
         hasPocket: Boolean(it.hasPocket),
-        qty: it.qty
+        qty: Math.min(maxQty, Math.max(0, Math.floor(Number(it.qty) || 0)))
       };
     });
     if (!norm) return next;
@@ -129,7 +139,7 @@
         next[i].sleeve === norm.sleeve &&
         Boolean(next[i].hasPocket) === norm.hasPocket
       ) {
-        next[i].qty += norm.qty;
+        next[i].qty = Math.min(maxQty, next[i].qty + norm.qty);
         return next;
       }
     }

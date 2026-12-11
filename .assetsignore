@@ -1,0 +1,38 @@
+# Cloudflare Workers Static Assets — Exclude non-public & internal files
+# Config, docs & repository metadata
+wrangler.jsonc
+wrangler.toml
+README.md
+LICENSE
+_TEMPLATE_PROJECT.md
+.gitignore
+
+# Secrets & local environment files
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Tests, logs & design source files
+*.test.js
+*.log
+*.ai
+*.psd
+
+# Standalone prototype & test suite (only pricing-engine.js is served to index.html)
+price-calculator/index.html
+price-calculator/pricing-engine.test.js
+
+# Local working / design / prototype directories
+new desing/
+New folder/
+img-work/New folder/
+rack-showcase/
+
+# Tooling & caches
+.wrangler/
+node_modules/
+.DS_Store
+Thumbs.db
