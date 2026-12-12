@@ -212,11 +212,11 @@
         if (!en.isIntersecting) return;
         var id = en.target.id;
         var navTarget = id === "price" ? "calculator" : (["rack", "order", "work", "svc"].indexOf(id) > -1 ? "rack" : id);
-        setActiveNav(["rack", "products", "calculator", "size"].indexOf(navTarget) > -1 ? navTarget : "top");
+        setActiveNav(["rack", "calculator", "size"].indexOf(navTarget) > -1 ? navTarget : "top");
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
     var heroEl = document.querySelector(".hero"); if (heroEl) navObs.observe(heroEl);
-    ["rack", "products", "order", "work", "svc", "price", "calculator", "size"].forEach(function (id) {
+    ["rack", "order", "work", "svc", "price", "calculator", "size"].forEach(function (id) {
       var el = $(id); if (el) navObs.observe(el);
     });
   }
@@ -1124,214 +1124,9 @@
     renderStyleGrid(); renderAll();
   })();
 
-  /* --- หมวดสินค้าพร้อมราคา (#products · ดึงข้อมูลจาก Supabase) --- */
-  (function () {
-    var grid = $("prodGrid"), filtersEl = $("prodFilters"), stateEl = $("prodState");
-    var sbCfg = window.IDEASPORT_SUPABASE;
-    if (!grid || !filtersEl || !stateEl || !sbCfg || !sbCfg.URL || !sbCfg.PUBLISHABLE_KEY) return;
-
-    var allProducts = [];
-    var activeCat = "ALL";
-    var CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
-
-    function formatPrice(val) {
-      var n = Number(val);
-      if (!isFinite(n)) return "สอบถามราคา";
-      var hasDecimal = Math.round(n * 100) % 100 !== 0;
-      return n.toLocaleString("th-TH", {
-        minimumFractionDigits: hasDecimal ? 2 : 0,
-        maximumFractionDigits: hasDecimal ? 2 : 0
-      });
-    }
-
-    function showState(message, btnLabel, onClick) {
-      grid.hidden = true;
-      stateEl.hidden = false;
-      stateEl.textContent = "";
-      var p = document.createElement("p");
-      p.textContent = message;
-      stateEl.appendChild(p);
-      if (btnLabel && onClick) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "btn o";
-        b.textContent = btnLabel;
-        b.addEventListener("click", onClick);
-        stateEl.appendChild(b);
-      }
-    }
-
-    function createProductCard(item) {
-      var card = document.createElement("article");
-      card.className = "prod-card";
-
-      var thumbBtn = document.createElement("button");
-      thumbBtn.type = "button";
-      thumbBtn.className = "prod-thumb";
-      thumbBtn.setAttribute("aria-label", "ดูภาพขยาย " + String(item.name || "สินค้า"));
-
-      var img = document.createElement("img");
-      img.loading = "lazy";
-      img.src = safeUrl(item.image_url);
-      img.alt = String(item.name || "สินค้า IDEA SPORT");
-      thumbBtn.appendChild(img);
-
-      if (item.category) {
-        var badge = document.createElement("span");
-        badge.className = "prod-cat-badge";
-        badge.textContent = String(item.category);
-        thumbBtn.appendChild(badge);
-      }
-
-      thumbBtn.addEventListener("click", function () {
-        openLb(item.image_url, String(item.name || "สินค้า"), thumbBtn);
-      });
-
-      var body = document.createElement("div");
-      body.className = "prod-body";
-
-      var h3 = document.createElement("h3");
-      h3.className = "prod-title";
-      h3.textContent = String(item.name || "");
-      body.appendChild(h3);
-
-      if (item.description && String(item.description).trim()) {
-        var desc = document.createElement("p");
-        desc.className = "prod-desc";
-        desc.textContent = String(item.description).trim();
-        body.appendChild(desc);
-      }
-
-      var foot = document.createElement("div");
-      foot.className = "prod-foot";
-
-      var priceEl = document.createElement("div");
-      priceEl.className = "prod-price";
-      priceEl.textContent = formatPrice(item.price);
-      var unit = document.createElement("small");
-      unit.textContent = "บาท";
-      priceEl.appendChild(unit);
-
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn prod-inquire";
-      var icoTpl = document.createElement("template");
-      icoTpl.innerHTML = CHAT_SVG;
-      btn.appendChild(icoTpl.content.cloneNode(true));
-      var lbl = document.createElement("span");
-      lbl.textContent = "ทักสอบถาม";
-      btn.appendChild(lbl);
-      btn.addEventListener("click", function () {
-        var opened = typeof window.openCrispInquiry === "function" && window.openCrispInquiry(item);
-        if (!opened) {
-          var ct = $("contact");
-          if (ct) ct.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-
-      foot.appendChild(priceEl);
-      foot.appendChild(btn);
-      body.appendChild(foot);
-      card.appendChild(thumbBtn);
-      card.appendChild(body);
-      return card;
-    }
-
-    function renderFilters() {
-      filtersEl.textContent = "";
-      if (!allProducts.length) return;
-
-      var cats = [];
-      allProducts.forEach(function (p) {
-        var c = String(p.category || "").trim();
-        if (c && cats.indexOf(c) === -1) cats.push(c);
-      });
-
-      var options = [{ key: "ALL", label: "ทั้งหมด (" + allProducts.length + ")" }];
-      cats.forEach(function (c) { options.push({ key: c, label: c }); });
-
-      options.forEach(function (opt) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.setAttribute("role", "tab");
-        var isOn = activeCat === opt.key;
-        btn.setAttribute("aria-selected", isOn ? "true" : "false");
-        if (isOn) btn.className = "on";
-        btn.textContent = opt.label;
-        btn.addEventListener("click", function () {
-          activeCat = opt.key;
-          renderFilters();
-          renderGrid();
-        });
-        filtersEl.appendChild(btn);
-      });
-    }
-
-    function renderGrid() {
-      var list = activeCat === "ALL"
-        ? allProducts
-        : allProducts.filter(function (p) { return String(p.category || "").trim() === activeCat; });
-
-      if (!list.length) {
-        showState(
-          allProducts.length ? "ยังไม่มีสินค้าในหมวดหมู่นี้" : "ยังไม่มีสินค้าพร้อมราคาในขณะนี้ — ทักแชทสอบถามงานสั่งทำได้เลย",
-          allProducts.length ? "ดูทั้งหมด" : "ทักแชทสอบถาม",
-          function () {
-            if (allProducts.length) {
-              activeCat = "ALL";
-              renderFilters();
-              renderGrid();
-            } else if (!(typeof window.openCrispInquiry === "function" && window.openCrispInquiry(null))) {
-              var ct = $("contact");
-              if (ct) ct.scrollIntoView({ behavior: "smooth" });
-            }
-          }
-        );
-        return;
-      }
-
-      stateEl.hidden = true;
-      grid.hidden = false;
-      grid.textContent = "";
-      list.forEach(function (item) {
-        grid.appendChild(createProductCard(item));
-      });
-    }
-
-    function loadProducts() {
-      stateEl.hidden = true;
-      grid.hidden = false;
-      var endpoint = sbCfg.URL.replace(/\/+$/, "") +
-        "/rest/v1/" + encodeURIComponent(sbCfg.TABLE || "products") +
-        "?select=id,name,price,category,description,image_url,created_at&is_active=eq.true&order=sort_order.asc,created_at.desc";
-
-      fetch(endpoint, {
-        method: "GET",
-        headers: {
-          apikey: sbCfg.PUBLISHABLE_KEY,
-          Accept: "application/json"
-        }
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function (rows) {
-          allProducts = Array.isArray(rows) ? rows : [];
-          renderFilters();
-          renderGrid();
-        })
-        .catch(function () {
-          showState("ไม่สามารถโหลดรายการสินค้าได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง", "โหลดใหม่", loadProducts);
-        });
-    }
-
-    loadProducts();
-  })();
-
   /* --- สลับหน้า หน้าหลัก <-> แกลเลอรี่ ด้วย #gallery / #svc ฯลฯ --- */
   var VALID_SECTIONS = Object.create(null);
-  ["rack", "products", "order", "work", "svc", "price", "calculator", "size", "spec", "map", "contact"].forEach(function (id) {
+  ["rack", "order", "work", "svc", "price", "calculator", "size", "spec", "map", "contact"].forEach(function (id) {
     VALID_SECTIONS[id] = true;
   });
   var TAB_HASH_MAP = Object.create(null);
@@ -1347,7 +1142,7 @@
       setActiveNav("gallery");
     } else {
       var navH = h === "price" ? "calculator" : (h === "svc" ? "rack" : h);
-      setActiveNav(navH && ["rack", "products", "calculator", "size"].indexOf(navH) > -1 ? navH : "top");
+      setActiveNav(navH && ["rack", "calculator", "size"].indexOf(navH) > -1 ? navH : "top");
       if (rackLayout) requestAnimationFrame(rackLayout);
     }
     if (isG || !h || h === "top") {
