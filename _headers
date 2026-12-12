@@ -4,4 +4,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://client.crisp.chat https://settings.crisp.chat https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://client.crisp.chat; font-src 'self' https://fonts.gstatic.com https://client.crisp.chat data:; img-src 'self' data: blob: https://tlfynltgfnxhabesislj.supabase.co https://client.crisp.chat https://image.crisp.chat https://storage.crisp.chat https://*.crisp.chat; connect-src 'self' https://tlfynltgfnxhabesislj.supabase.co wss://tlfynltgfnxhabesislj.supabase.co https://client.crisp.chat https://settings.crisp.chat https://*.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat wss://*.crisp.chat; media-src 'self' https://client.crisp.chat; frame-src 'self' https://game.crisp.chat https://*.crisp.chat; worker-src 'self' blob: https://client.crisp.chat; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+
+/admin
+  X-Robots-Tag: noindex, nofollow
