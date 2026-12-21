@@ -17,6 +17,7 @@
 <meta property="og:image" content="https://ideasportpattani.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chat-widget.css">
 <style>
 :root{
   --mint:#BDD3A7; --dark:#123F1B; --cream:#E8EDD6; --matcha:#90AD2E;
@@ -230,6 +231,7 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu);border-to
 <!-- เมนูวงกลมลอยมุมขวาล่างสำหรับมือถือ (<= 861px) -->
 <div class="fab-nav" id="fabNav" aria-label="เมนูนำทางมือถือ">
   <div class="fab-list" id="fabList" aria-hidden="true">
+    <a class="fab-item" href="#chat" data-open-chat style="--i:6">แชทสด</a>
     <a class="fab-item" href="index.html#gallery" style="--i:5">แบบ &amp; ผ้า</a>
     <a class="fab-item" href="index.html#size" style="--i:4">ตารางไซส์</a>
     <a class="fab-item" href="index.html#calculator" style="--i:3">คำนวณราคา</a>
@@ -251,5 +253,5 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu);border-to
 
 <script src="supabase-config.js"></script>
 <script src="products.js"></script>
-<script src="crisp-chat.js" defer></script>
+<script src="chat-widget.js" defer></script>
 </body></html>

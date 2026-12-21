@@ -157,6 +157,72 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;background:var(--dark);color:var(--cream);border:1px solid rgba(189,211,167,.35);padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:opacity .22s,transform .22s;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{background:var(--danger);border-color:var(--danger);color:#fff}
+
+/* Admin main tabs (จัดการสินค้า / แชทลูกค้า) */
+.dash-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.dash-tab{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--mu);font:600 14px Prompt,sans-serif;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.dash-tab:hover{border-color:var(--accent);color:var(--tx)}
+.dash-tab.on{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
+.tab-badge{min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:#d93829;color:#fff;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;line-height:1}
+
+/* Chat Inbox Layout */
+.chat-shell{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;min-height:620px;height:calc(100vh - 185px);max-height:760px}
+.chat-pane{background:var(--card);border:1px solid var(--ln);border-radius:20px;box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.chat-pane-head{padding:14px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex:none}
+.chat-pane-head h2{margin:0;font-size:16.5px;font-weight:600}
+.chat-filter-row{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--ln);flex:none;flex-wrap:wrap}
+.chat-filter-row button{padding:5px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--surface);color:var(--mu);font:500 12px Prompt,sans-serif;cursor:pointer}
+.chat-filter-row button.on{background:var(--btn-bg);color:var(--btn-tx);border-color:var(--btn-bg)}
+.chat-sessions{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.chat-sess-item{width:100%;text-align:left;padding:12px 13px;border-radius:14px;border:1.5px solid var(--ln);background:var(--surface);color:var(--tx);cursor:pointer;font-family:inherit;display:grid;gap:4px;transition:border-color .15s,background .15s}
+.chat-sess-item:hover{border-color:var(--accent)}
+.chat-sess-item.on{border-color:var(--accent);background:var(--ok-bg)}
+.chat-sess-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chat-sess-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-sess-time{font-size:11px;color:var(--mu);flex:none}
+.chat-sess-preview{font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-sess-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.chat-sess-contact{font-size:11.5px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-pill{padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--bg);color:var(--mu);border:1px solid var(--ln);flex:none}
+.chat-pill.unread{background:#d93829;color:#fff;border-color:#d93829}
+.chat-pill.resolved{background:var(--ok-bg);color:var(--accent);border-color:var(--ok-bd)}
+
+/* Thread pane */
+.chat-empty-state{flex:1;display:grid;place-items:center;padding:30px;text-align:center;color:var(--mu);font-size:14px}
+.chat-thread-head{padding:13px 16px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex:none;background:var(--surface)}
+.chat-thread-user{min-width:0}
+.chat-thread-user h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.25}
+.chat-thread-user p{margin:2px 0 0;font-size:12px;color:var(--mu)}
+.chat-thread-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chat-back-btn{display:none}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.chat-msg{display:flex;flex-direction:column;max-width:78%}
+.chat-msg.visitor{align-self:flex-start;align-items:flex-start}
+.chat-msg.admin{align-self:flex-end;align-items:flex-end}
+.chat-bub{padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.chat-msg.visitor .chat-bub{background:var(--surface);color:var(--tx);border:1px solid var(--ln);border-bottom-left-radius:5px}
+.chat-msg.admin .chat-bub{background:var(--dark);color:var(--cream);border-bottom-right-radius:5px}
+:root[data-theme="dark"] .chat-msg.admin .chat-bub{background:var(--mint);color:var(--dark)}
+.chat-msg-time{font-size:11px;color:var(--mu);margin-top:3px;padding:0 4px}
+.chat-prod-ref{display:flex;align-items:center;gap:9px;padding:8px;margin-bottom:7px;border-radius:11px;background:var(--bg);border:1px solid var(--ln)}
+.chat-prod-ref img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+.chat-prod-ref b{display:block;font-size:12.5px;line-height:1.25}
+.chat-prod-ref span{display:block;font-size:11.5px;color:var(--accent);font-weight:600}
+
+.chat-quick-replies{display:flex;gap:6px;padding:9px 14px 0;flex-wrap:wrap;background:var(--surface);border-top:1px solid var(--ln);flex:none}
+.chat-quick-replies button{padding:4px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--mu);font:500 11.5px Prompt,sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
+.chat-quick-replies button:hover{border-color:var(--accent);color:var(--tx)}
+
+.chat-reply-form{display:flex;gap:10px;align-items:flex-end;padding:10px 14px 14px;background:var(--surface);flex:none}
+.chat-reply-form textarea{flex:1;min-height:44px;max-height:120px;resize:none;padding:10px 13px;border-radius:14px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font:400 14px Prompt,sans-serif;line-height:1.4}
+.chat-reply-form textarea:focus{outline:none;border-color:var(--accent)}
+
+@media(max-width:860px){
+  .chat-shell{grid-template-columns:1fr;height:calc(100vh - 170px);min-height:520px}
+  .chat-shell.has-active .chat-list-pane{display:none}
+  .chat-shell:not(.has-active) .chat-thread-pane{display:none}
+  .chat-back-btn{display:inline-flex}
+}
 </style>
 </head>
 <body>
@@ -205,16 +271,26 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   </section>
 </main>
 
-<!-- ===== หน้าจัดการสินค้า (หลังล็อกอิน) ===== -->
+<!-- ===== หน้าจัดการร้าน (หลังล็อกอิน) ===== -->
 <main id="dashView" class="dash" hidden>
   <div class="w">
-    <div class="stats-bar">
-      <div class="stat-card"><span class="k">สินค้าทั้งหมด</span><span class="v" id="statTotal">0</span></div>
-      <div class="stat-card hi"><span class="k">กำลังแสดงหน้าเว็บ</span><span class="v" id="statActive">0</span></div>
-      <div class="stat-card"><span class="k">หมวดหมู่</span><span class="v" id="statCats">0</span></div>
+    <div class="dash-tabs" role="tablist" aria-label="เมนูระบบแอดมิน">
+      <button type="button" class="dash-tab on" id="tabProductsBtn" role="tab" aria-selected="true">จัดการสินค้า</button>
+      <button type="button" class="dash-tab" id="tabChatBtn" role="tab" aria-selected="false">
+        <span>แชทลูกค้า</span>
+        <span class="tab-badge" id="chatUnreadBadge" hidden>0</span>
+      </button>
     </div>
 
-    <div class="dash-grid">
+    <!-- ===== แท็บ 1: จัดการสินค้า ===== -->
+    <div id="tabProductsPane">
+      <div class="stats-bar">
+        <div class="stat-card"><span class="k">สินค้าทั้งหมด</span><span class="v" id="statTotal">0</span></div>
+        <div class="stat-card hi"><span class="k">กำลังแสดงหน้าเว็บ</span><span class="v" id="statActive">0</span></div>
+        <div class="stat-card"><span class="k">หมวดหมู่</span><span class="v" id="statCats">0</span></div>
+      </div>
+
+      <div class="dash-grid">
       <!-- ฝั่งซ้าย: ฟอร์มเพิ่มสินค้าใหม่ -->
       <section class="panel" aria-label="เพิ่มสินค้าใหม่">
         <div class="panel-head">
@@ -303,6 +379,69 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
           <div class="empty-box">กำลังโหลดรายการสินค้า...</div>
         </div>
       </section>
+      </div>
+    </div>
+
+    <!-- ===== แท็บ 2: แชทลูกค้า (Supabase Realtime) ===== -->
+    <div id="tabChatPane" hidden>
+      <div class="chat-shell" id="chatShell">
+        <aside class="chat-pane chat-list-pane" aria-label="รายชื่อแชทลูกค้า">
+          <div class="chat-pane-head">
+            <h2>กล่องข้อความลูกค้า</h2>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn o sm" id="chatSoundBtn" title="เปิด/ปิดเสียงแจ้งเตือน">🔔 เสียงเปิด</button>
+              <button type="button" class="btn o sm" id="chatRefreshBtn">รีเฟรช</button>
+            </div>
+          </div>
+          <div class="chat-filter-row" id="chatFilterRow">
+            <button type="button" class="on" data-cfilter="ALL">ทั้งหมด</button>
+            <button type="button" data-cfilter="UNREAD">ยังไม่อ่าน</button>
+            <button type="button" data-cfilter="OPEN">เปิดอยู่</button>
+            <button type="button" data-cfilter="RESOLVED">จบเคส</button>
+          </div>
+          <div class="chat-sessions" id="chatSessionList" aria-live="polite">
+            <div class="empty-box">กำลังโหลดรายการแชท...</div>
+          </div>
+        </aside>
+
+        <section class="chat-pane chat-thread-pane" aria-label="บทสนทนา">
+          <div class="chat-empty-state" id="chatEmptyState">
+            <div>
+              <p style="margin:0 0 6px;font-weight:600;color:var(--tx)">เลือกแชทลูกค้าด้านซ้ายเพื่อตอบข้อความ</p>
+              <p style="margin:0;font-size:13px">ข้อความใหม่จากหน้าเว็บจะเด้งเข้าที่นี่แบบเรียลไทม์ทันที</p>
+            </div>
+          </div>
+
+          <div id="chatThreadActive" hidden style="display:flex;flex-direction:column;height:100%;min-height:0">
+            <div class="chat-thread-head">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <button type="button" class="btn o sm chat-back-btn" id="chatBackBtn">← รายชื่อ</button>
+                <div class="chat-thread-user">
+                  <h3 id="chatActiveName">ลูกค้า</h3>
+                  <p id="chatActiveMeta"></p>
+                </div>
+              </div>
+              <div class="chat-thread-acts">
+                <button type="button" class="btn o sm" id="chatResolveBtn">จบเคส</button>
+                <button type="button" class="btn danger-o sm" id="chatDeleteBtn">ลบแชท</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+            <div class="chat-quick-replies" id="chatQuickReplies">
+              <button type="button" data-reply="สวัสดีครับ ยินดีให้บริการครับ">ทักทาย</button>
+              <button type="button" data-reply="ขอทราบจำนวนและไซส์ที่ต้องการครับ">ถามจำนวน/ไซส์</button>
+              <button type="button" data-reply="ส่งแบบหรือโลโก้เพิ่มเติมได้ที่ LINE: ideasport2018 หรือพิมพ์แจ้งที่นี่ได้เลยครับ">แจ้ง LINE ร้าน</button>
+            </div>
+
+            <form class="chat-reply-form" id="chatReplyForm">
+              <textarea id="chatReplyInput" rows="1" maxlength="2000" placeholder="พิมพ์ข้อความตอบลูกค้า... (Enter เพื่อส่ง)"></textarea>
+              <button type="submit" class="btn" id="chatReplySendBtn">ส่งข้อความ</button>
+            </form>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </main>
