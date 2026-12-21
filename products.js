@@ -165,8 +165,11 @@
     lbl.textContent = "ทักสอบถาม";
     btn.appendChild(lbl);
     btn.addEventListener("click", function () {
-      var opened = typeof window.openCrispInquiry === "function" && window.openCrispInquiry(item);
-      if (!opened) location.href = "index.html#contact";
+      if (window.IdeaSportChat && typeof window.IdeaSportChat.open === "function") {
+        window.IdeaSportChat.open(item);
+      } else {
+        location.href = "index.html#contact";
+      }
     });
 
     foot.appendChild(priceEl);
@@ -235,7 +238,9 @@
             if (searchEl) searchEl.value = "";
             renderFilters();
             renderGrid();
-          } else if (!(typeof window.openCrispInquiry === "function" && window.openCrispInquiry(null))) {
+          } else if (window.IdeaSportChat && typeof window.IdeaSportChat.open === "function") {
+            window.IdeaSportChat.open(null);
+          } else {
             location.href = "index.html#contact";
           }
         }

@@ -37,6 +37,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Pattaya&family=Zen+Antique&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chat-widget.css">
 <!-- ไอคอนหน้าติดต่อ (LINE / Facebook / Messenger): Font Awesome Free v7.3.1 · CC BY 4.0 · https://fontawesome.com/license/free -->
 <style>
 /* =====================================================================
@@ -796,7 +797,7 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 
 <!-- ===== 9. ติดต่อ ===== -->
 <section id="contact"><div class="w"><div class="ct"><div>
-  <div class="eye">Contact</div><h2>ทักมาคุยไอเดียได้เลย</h2><p>สอบถามทาง INBOX ยินดีให้บริการค่ะ</p><div id="clist"></div></div>
+  <div class="eye">Contact</div><h2>ทักมาคุยไอเดียได้เลย</h2><p>สอบถามทาง INBOX หรือแชทสดหน้าเว็บ ยินดีให้บริการค่ะ</p><div id="clist"></div><p style="margin-top:16px;margin-bottom:0"><button type="button" class="btn" data-open-chat style="background:var(--matcha);color:var(--dark);border-color:var(--matcha)">เปิดแชทสดคุยกับแอดมินทันที</button></p></div>
   <div class="qr"><img src="images/qr.png" alt="QR ติดต่อ"><div>สแกนเพื่อติดต่อ</div></div></div></div></section>
 
 </main>
@@ -810,6 +811,7 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 <!-- เมนูวงกลมลอยมุมขวาล่างสำหรับมือถือ (<= 861px) -->
 <div class="fab-nav" id="fabNav" aria-label="เมนูนำทางมือถือ">
   <div class="fab-list" id="fabList" aria-hidden="true">
+    <a class="fab-item" href="#chat" data-open-chat style="--i:6">แชทสด</a>
     <a class="fab-item" href="#gallery" style="--i:5">แบบ &amp; ผ้า</a>
     <a class="fab-item" href="#size" style="--i:4">ตารางไซส์</a>
     <a class="fab-item" href="#calculator" style="--i:3">คำนวณราคา</a>
@@ -831,8 +833,9 @@ footer{padding:26px 0;text-align:center;font-size:13px;color:var(--mu)}
 <div class="calc-toast" id="calcToast" role="status" aria-live="polite"><span id="calcToastMsg"></span><button type="button" id="calcToastPreviewBtn" hidden>ดูภาพ</button></div>
 <div class="calc-modal" id="calcPreviewModal" role="dialog" aria-modal="true" aria-label="ตัวอย่างภาพใบประเมินราคา"><div class="calc-modal-box"><div class="calc-modal-head"><h3>ตัวอย่างภาพใบประเมินราคา (.jpg)</h3><button type="button" class="calc-modal-close" id="calcPreviewClose" aria-label="ปิดหน้าต่าง">×</button></div><div class="calc-modal-body"><img id="calcPreviewImg" alt="ใบประเมินราคาเบื้องต้น IDEA SPORT pattani"></div><div class="calc-modal-foot"><button type="button" class="btn o calc-sm" id="calcPreviewCloseBtn">ปิด</button><a class="btn calc-sm" id="calcPreviewDownloadBtn" download="ideasport-quote.jpg" href="#">ดาวน์โหลดอีกครั้ง</a></div></div></div>
 
+<script src="supabase-config.js"></script>
 <script src="works.js"></script>
 <script src="price-calculator/pricing-engine.js"></script>
 <script src="app.js"></script>
-<script src="crisp-chat.js" defer></script>
+<script src="chat-widget.js" defer></script>
 </body></html>
