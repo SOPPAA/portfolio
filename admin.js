@@ -167,6 +167,7 @@
     session: null,
     products: [],
     preparedImage: null,   /* { blob, ext, width, height, mime, previewUrl, origSize } */
+    editingProduct: null,  /* product object when editing, null when adding */
     pendingDelete: null
   };
 
@@ -181,6 +182,54 @@
     $("previewImg").removeAttribute("src");
     $("previewMetaText").textContent = "";
   }
+
+  function openProductModal(product) {
+    showFormError("");
+    clearPreparedImage();
+    state.editingProduct = product || null;
+
+    if (product) {
+      $("productModalTitle").textContent = "แก้ไขสินค้า";
+      $("prodImageLabel").textContent = "รูปสินค้า (เลือกใหม่เฉพาะเมื่อต้องการเปลี่ยน)";
+      $("submitBtnText").textContent = "บันทึกการแก้ไข";
+      $("prodName").value = String(product.name || "");
+      $("prodPrice").value = product.price !== undefined && product.price !== null ? String(product.price) : "";
+      $("prodCategory").value = String(product.category || "เสื้อพร้อมส่ง");
+      $("prodSort").value = String(Number(product.sort_order) || 0);
+      $("prodDesc").value = String(product.description || "");
+
+      if (product.image_url) {
+        $("previewImg").src = safeUrl(product.image_url);
+        $("previewMetaText").textContent = "รูปปัจจุบันบนระบบ (กด 'เปลี่ยนรูป' หากต้องการอัปโหลดใหม่)";
+        $("previewBox").hidden = false;
+        $("dropzone").hidden = true;
+      }
+    } else {
+      $("productModalTitle").textContent = "เพิ่มสินค้าใหม่";
+      $("prodImageLabel").textContent = "รูปสินค้า *";
+      $("submitBtnText").textContent = "เพิ่มสินค้า";
+      $("productForm").reset();
+      $("prodCategory").value = "เสื้อพร้อมส่ง";
+      $("prodSort").value = "0";
+    }
+
+    $("productModal").classList.add("on");
+    setTimeout(function () { $("prodName").focus(); }, 60);
+  }
+
+  function closeProductModal() {
+    $("productModal").classList.remove("on");
+    state.editingProduct = null;
+    clearPreparedImage();
+    showFormError("");
+  }
+
+  $("openAddModalBtn").addEventListener("click", function () { openProductModal(null); });
+  $("productModalClose").addEventListener("click", closeProductModal);
+  $("productModalCancel").addEventListener("click", closeProductModal);
+  $("productModal").addEventListener("click", function (e) {
+    if (e.target === $("productModal")) closeProductModal();
+  });
 
   function handleSelectedFile(file) {
     showFormError("");
@@ -432,6 +481,13 @@
       var actions = document.createElement("div");
       actions.className = "item-actions";
 
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn o sm";
+      editBtn.textContent = "แก้ไข";
+      editBtn.addEventListener("click", function () { openProductModal(item); });
+      actions.appendChild(editBtn);
+
       var toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
       toggleBtn.className = "btn o sm";
@@ -482,18 +538,22 @@
   $("searchInput").addEventListener("input", renderProducts);
   $("filterCat").addEventListener("change", renderProducts);
 
-  /* --- เพิ่มสินค้าใหม่ (อัปโหลด .webp ขึ้น Storage + บันทึกลง Database) --- */
+  /* --- เพิ่ม / แก้ไขสินค้า (อัปโหลด .webp + เปลี่ยนรูปอย่างปลอดภัยไม่ทิ้งไฟล์ค้าง) --- */
   $("productForm").addEventListener("submit", function (e) {
     e.preventDefault();
     showFormError("");
 
+    var editing = state.editingProduct;
     var name = $("prodName").value.trim();
     var priceRaw = $("prodPrice").value.trim();
     var price = Number(priceRaw);
     var category = $("prodCategory").value.trim();
+    var sortOrder = parseInt($("prodSort").value, 10);
+    if (!isFinite(sortOrder) || sortOrder < 0) sortOrder = 0;
     var description = $("prodDesc").value.trim();
+    var hasNewImage = Boolean(state.preparedImage && state.preparedImage.blob);
 
-    if (!state.preparedImage || !state.preparedImage.blob) {
+    if (!editing && !hasNewImage) {
       showFormError("กรุณาเลือกรูปสินค้าก่อนบันทึก");
       return;
     }
@@ -516,48 +576,65 @@
     var btn = $("submitBtn");
     var btnText = $("submitBtnText");
     btn.disabled = true;
-    btnText.textContent = "กำลังอัปโหลดรูป (.webp)...";
 
-    var img = state.preparedImage;
-    var imagePath = "items/" + Date.now() + "-" + randomId() + "." + img.ext;
     var uploadedPath = null;
+    var oldImagePath = editing && editing.image_path ? editing.image_path : null;
 
-    sb.storage
-      .from(BUCKET)
-      .upload(imagePath, img.blob, {
-        contentType: img.mime,
-        cacheControl: "31536000",
-        upsert: false
-      })
-      .then(function (upRes) {
-        if (upRes.error) throw upRes.error;
-        uploadedPath = imagePath;
-        btnText.textContent = "กำลังบันทึกข้อมูลสินค้า...";
+    var uploadPromise = hasNewImage
+      ? (function () {
+          btnText.textContent = "กำลังอัปโหลดรูป (.webp)...";
+          var img = state.preparedImage;
+          var imagePath = "items/" + Date.now() + "-" + randomId() + "." + img.ext;
+          return sb.storage
+            .from(BUCKET)
+            .upload(imagePath, img.blob, {
+              contentType: img.mime,
+              cacheControl: "31536000",
+              upsert: false
+            })
+            .then(function (upRes) {
+              if (upRes.error) throw upRes.error;
+              uploadedPath = imagePath;
+              var pub = sb.storage.from(BUCKET).getPublicUrl(imagePath);
+              var imageUrl = pub && pub.data ? pub.data.publicUrl : "";
+              if (!imageUrl) throw new Error("ไม่สามารถสร้างลิงก์รูปภาพได้");
+              return { image_url: imageUrl, image_path: imagePath };
+            });
+        })()
+      : Promise.resolve(null);
 
-        var pub = sb.storage.from(BUCKET).getPublicUrl(imagePath);
-        var imageUrl = pub && pub.data ? pub.data.publicUrl : "";
-        if (!imageUrl) throw new Error("ไม่สามารถสร้างลิงก์รูปภาพได้");
-
-        return sb.from(TABLE).insert({
+    uploadPromise
+      .then(function (imgInfo) {
+        btnText.textContent = editing ? "กำลังบันทึกการแก้ไข..." : "กำลังบันทึกข้อมูลสินค้า...";
+        var payload = {
           name: name,
           price: price,
           category: category,
           description: description,
-          image_url: imageUrl,
-          image_path: imagePath,
-          is_active: true
-        });
+          sort_order: sortOrder
+        };
+        if (imgInfo) {
+          payload.image_url = imgInfo.image_url;
+          payload.image_path = imgInfo.image_path;
+        }
+        if (editing) {
+          return sb.from(TABLE).update(payload).eq("id", editing.id);
+        }
+        payload.is_active = true;
+        return sb.from(TABLE).insert(payload);
       })
-      .then(function (insRes) {
-        if (insRes.error) throw insRes.error;
-        $("productForm").reset();
-        $("prodCategory").value = category;
-        clearPreparedImage();
-        showToast("เพิ่มสินค้าพร้อมรูป .webp เรียบร้อย ✓");
+      .then(function (dbRes) {
+        if (dbRes.error) throw dbRes.error;
+        /* ถ้าเป็นการแก้ไขและอัปโหลดรูปใหม่สำเร็จ ให้ลบรูปเก่าออกจาก Storage เพื่อไม่ให้เหลือไฟล์ค้าง */
+        if (editing && uploadedPath && oldImagePath && oldImagePath !== uploadedPath) {
+          sb.storage.from(BUCKET).remove([oldImagePath]).catch(function () {});
+        }
+        closeProductModal();
+        showToast(editing ? "บันทึกการแก้ไขสินค้าเรียบร้อย ✓" : "เพิ่มสินค้าพร้อมรูป .webp เรียบร้อย ✓");
         loadProducts();
       })
       .catch(function (err) {
-        /* ถ้าอัปโหลดรูปขึ้น Storage แล้ว แต่บันทึกลง DB พลาด ให้ลบรูปทิ้งเพื่อไม่ให้เหลือไฟล์ขยะ */
+        /* Rollback: ถ้าอัปโหลดรูปใหม่ขึ้น Storage แล้วแต่บันทึก DB พลาด ให้ลบรูปใหม่ทิ้งทันที */
         if (uploadedPath) {
           sb.storage.from(BUCKET).remove([uploadedPath]).catch(function () {});
         }
@@ -565,7 +642,7 @@
       })
       .finally(function () {
         btn.disabled = false;
-        btnText.textContent = "เพิ่มสินค้า";
+        btnText.textContent = state.editingProduct ? "บันทึกการแก้ไข" : "เพิ่มสินค้า";
       });
   });
 
@@ -606,11 +683,15 @@
   }
 
   $("delCancelBtn").addEventListener("click", closeDeleteModal);
+  $("delCloseBtn").addEventListener("click", closeDeleteModal);
   $("deleteModal").addEventListener("click", function (e) {
     if (e.target === $("deleteModal")) closeDeleteModal();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && $("deleteModal").classList.contains("on")) closeDeleteModal();
+    if (e.key === "Escape") {
+      if ($("deleteModal").classList.contains("on")) closeDeleteModal();
+      else if ($("productModal").classList.contains("on")) closeProductModal();
+    }
   });
 
   $("delConfirmBtn").addEventListener("click", function () {
@@ -713,6 +794,7 @@
     $("tabChatBtn").setAttribute("aria-selected", isChat ? "true" : "false");
     $("tabProductsPane").hidden = isChat;
     $("tabChatPane").hidden = !isChat;
+    $("openAddModalBtn").hidden = isChat;
     if (isChat) {
       loadChatSessions();
       if (chatState.activeSessionId) scrollChatBottom();

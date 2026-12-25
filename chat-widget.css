@@ -47,24 +47,10 @@
 }
 .isc-badge[hidden]{display:none!important}
 
-/* บนมือถือ (<= 861px): ไม่แสดงปุ่มลอยด้านล่าง ลดความเกะกะหน้าจอ */
+/* บนมือถือ (<= 861px): ไม่แสดงปุ่มลอยด้านล่าง (ใช้ปุ่ม แชทสด ใน Bottom Tab Bar แทน) */
 @media(max-width:861px){
   .isc-launcher{display:none!important}
 }
-
-/* จุดแดงเล็กๆ บนปุ่มเมนูมือถือเมื่อร้านตอบกลับแล้ว */
-.fab-btn .isc-fab-dot{
-  position:absolute;
-  top:4px;
-  right:4px;
-  width:14px;
-  height:14px;
-  border-radius:50%;
-  background:#d93829;
-  border:2px solid var(--fab-bg,#173F1E);
-  box-shadow:0 2px 6px rgba(0,0,0,.28);
-}
-.fab-btn .isc-fab-dot[hidden]{display:none!important}
 
 /* กล่องแชทหลัก */
 .isc-panel{

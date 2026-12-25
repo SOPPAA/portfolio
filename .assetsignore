@@ -16,6 +16,7 @@ _TEMPLATE_PROJECT.md
 *.key
 
 # Tests, logs & design source files
+tests/
 *.test.js
 *.log
 *.ai
