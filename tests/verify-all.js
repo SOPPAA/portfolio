@@ -183,6 +183,18 @@ check("admin.html & _headers security and noindex hygiene", function () {
   assert.strictEqual(headers.indexOf("crisp.chat"), -1, "Leftover crisp.chat found in _headers");
 });
 
+check("admin.html & admin.js support Add/Edit Product modal, sort_order, and atomic old-image cleanup", function () {
+  var adminHtml = read("admin.html");
+  var adminJs = read("admin.js");
+  assert.ok(adminHtml.indexOf('id="productModal"') > -1, "Missing #productModal in admin.html");
+  assert.ok(adminHtml.indexOf('id="openAddModalBtn"') > -1, "Missing #openAddModalBtn in admin.html");
+  assert.ok(adminHtml.indexOf('id="prodSort"') > -1, "Missing #prodSort in admin.html");
+  assert.ok(adminHtml.indexOf("60 วัน") > -1, "Missing 60-day retention note in admin.html");
+  assert.ok(adminJs.indexOf("openProductModal(item)") > -1, "Missing edit button handler in admin.js");
+  assert.ok(adminJs.indexOf("remove([oldImagePath])") > -1, "Missing old Storage image cleanup on edit in admin.js");
+  assert.ok(adminJs.indexOf("remove([uploadedPath])") > -1, "Missing Storage rollback on DB insert/update error in admin.js");
+});
+
 check("sitemap.xml lists all 4 public URLs", function () {
   var sm = read("sitemap.xml");
   PUBLIC_PAGES.forEach(function (pg) {
