@@ -111,16 +111,8 @@
   badgeEl.textContent = "0";
   launcher.appendChild(badgeEl);
 
-  /* จุดแดงเล็กๆ บนปุ่มเมนูมือถือถ้ามีข้อความที่ร้านตอบกลับมาแล้ว */
-  var fabDot = null;
-  var fabBtn = document.getElementById("fabBtn");
-  if (fabBtn) {
-    fabDot = document.createElement("span");
-    fabDot.className = "isc-fab-dot";
-    fabDot.hidden = true;
-    fabDot.setAttribute("aria-hidden", "true");
-    fabBtn.appendChild(fabDot);
-  }
+  /* ตัวเลขแจ้งเตือนบน Bottom Tab Bar มือถือ (#mobChatBadge) */
+  var mobChatBadge = document.getElementById("mobChatBadge");
 
   var panel = document.createElement("section");
   panel.className = "isc-panel";
@@ -287,9 +279,13 @@
 
   function setUnread(n) {
     var count = Number(n) || 0;
+    var text = count > 9 ? "9+" : String(count);
     badgeEl.hidden = count <= 0;
-    badgeEl.textContent = count > 9 ? "9+" : String(count);
-    if (fabDot) fabDot.hidden = count <= 0;
+    badgeEl.textContent = text;
+    if (mobChatBadge) {
+      mobChatBadge.hidden = count <= 0;
+      mobChatBadge.textContent = text;
+    }
   }
 
   function setAttachedProduct(prod) {
